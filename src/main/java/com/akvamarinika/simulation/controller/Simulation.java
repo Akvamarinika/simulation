@@ -13,6 +13,6 @@ public class Simulation {
     }
 
     public void start() {
-        renderer.displayField(field.getHeight(), field.getWidth());
+        renderer.displayField(field);
     }
 }

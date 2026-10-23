@@ -1,13 +1,40 @@
 package com.akvamarinika.simulation.view;
 
+import com.akvamarinika.simulation.model.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class RendererConsole implements Renderer {
     private static final String PLACEHOLDER_FIELD = "*  ";
-    public void displayField(int height, int width) {
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                System.out.print(PLACEHOLDER_FIELD);
+    private static final String ROCK = "🏔️ ";
+    private static final String TREE = "🌳 ";
+    private static final String PREDATOR = "🐆 ";
+    private static final String GROUND = "🟫 ";
+    private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
+
+    public RendererConsole() {
+        initEmojiSprite();
+    }
+
+    public void displayField(Field field) {
+        StringBuilder sb = new StringBuilder(field.size());
+        for (int y = 0; y < field.getHeight(); y++) {
+            for (int x = 0; x < field.getWidth(); x++) {
+                Coordinate coordinate = new Coordinate(x, y);
+                String sprite = field.getEntity(coordinate)
+                                .map(entity -> sprites.get(entity.getClass()))
+                                .orElse(GROUND);
+                sb.append(sprite);
             }
-            System.out.println();
+            sb.append("\n");
         }
+
+        System.out.println(sb);
+    }
+
+    public void initEmojiSprite(){
+        sprites.put(Herbivore.class, "🐑 ");
+        sprites.put(Grass.class, "🌱 ");
     }
 }
