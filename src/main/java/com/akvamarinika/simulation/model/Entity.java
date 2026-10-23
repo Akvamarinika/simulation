@@ -1,4 +1,4 @@
 package com.akvamarinika.simulation.model;
 
-public class Entity {
+public abstract class Entity {
 }
