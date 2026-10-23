@@ -1,15 +1,57 @@
 package com.akvamarinika.simulation.model;
 
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 public class Field {
     private final int height;
     private final int width;
-    private Map<Coordinate, Entity> entities;
+    private final Map<Coordinate, Entity> entities = new HashMap<>();
 
     public Field(int height, int width) {
         this.height = height;
         this.width = width;
+    }
+
+    public Optional<Coordinate> getCoordinate(Entity other){
+        for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
+            if (entry.getValue().equals(other)){
+                return Optional.of(entry.getKey());
+            }
+        }
+        return Optional.empty();
+    }
+
+    public Optional<Entity> getEntity(Coordinate coordinate){
+        if (isValid(coordinate)){
+            Entity entity = entities.get(coordinate);
+            return Optional.ofNullable(entity);
+        }
+
+        throw new IllegalArgumentException("");
+    }
+
+    public void set(Coordinate coordinate, Entity entity){
+        if (isValid(coordinate)){
+            entities.put(coordinate, entity);
+        }
+    }
+
+    public void remove(Coordinate coordinate, Entity entity){
+        if (isValid(coordinate)){
+            entities.remove(coordinate,entity);
+        }
+
+    }
+
+    public boolean isValid(Coordinate coordinate){
+        if (coordinate == null){
+            return false;
+        }
+
+        return isWithinBounds(coordinate) && isCellEmpty(coordinate);
     }
 
     public int getHeight() {
@@ -18,5 +60,23 @@ public class Field {
 
     public int getWidth() {
         return width;
+    }
+
+    public int size(){
+        return width * height;
+    }
+
+    public Map<Coordinate, Entity> getEntities() {
+        return Collections.unmodifiableMap(entities);
+    }
+
+    private boolean isCellEmpty(Coordinate coordinate){
+        return !entities.containsKey(coordinate);
+    }
+
+    private boolean isWithinBounds(Coordinate coordinate){
+        boolean isXInBounds = coordinate.x() >= 0 && coordinate.x() < width;
+        boolean isYInBounds = coordinate.y() >= 0 && coordinate.y() < height;
+        return isXInBounds && isYInBounds;
     }
 }
