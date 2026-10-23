@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.controller;
 
-import com.akvamarinika.simulation.model.Field;
+import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.Renderer;
 
 public class Simulation {

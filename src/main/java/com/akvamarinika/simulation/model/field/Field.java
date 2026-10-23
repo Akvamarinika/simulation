@@ -1,4 +1,6 @@
-package com.akvamarinika.simulation.model;
+package com.akvamarinika.simulation.model.field;
+
+import com.akvamarinika.simulation.model.entity.Entity;
 
 import java.util.Collections;
 import java.util.HashMap;

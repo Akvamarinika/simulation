@@ -1,6 +1,10 @@
 package com.akvamarinika.simulation.view;
 
-import com.akvamarinika.simulation.model.*;
+import com.akvamarinika.simulation.model.entity.Entity;
+import com.akvamarinika.simulation.model.entity.Grass;
+import com.akvamarinika.simulation.model.entity.Herbivore;
+import com.akvamarinika.simulation.model.field.Coordinate;
+import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.model;
+package com.akvamarinika.simulation.model.entity;
 
 public class Herbivore extends Creature{
 

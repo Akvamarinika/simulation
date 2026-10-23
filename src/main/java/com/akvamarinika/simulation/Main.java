@@ -1,7 +1,7 @@
 package com.akvamarinika.simulation;
 
 import com.akvamarinika.simulation.controller.Simulation;
-import com.akvamarinika.simulation.model.Field;
+import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.Renderer;
 import com.akvamarinika.simulation.view.RendererConsole;
 

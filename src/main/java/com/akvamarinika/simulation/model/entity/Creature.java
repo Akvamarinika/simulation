@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.model;
+package com.akvamarinika.simulation.model.entity;
 
 public abstract class Creature extends Entity {
     private int speed;
