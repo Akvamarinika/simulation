@@ -27,12 +27,12 @@ public class Field {
     }
 
     public Optional<Entity> getEntity(Coordinate coordinate){
-        if (isValid(coordinate)){
+        if (isWithinBounds(coordinate)){
             Entity entity = entities.get(coordinate);
             return Optional.ofNullable(entity);
         }
 
-        throw new IllegalArgumentException("");
+        throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
     }
 
     public void set(Coordinate coordinate, Entity entity){
@@ -66,6 +66,10 @@ public class Field {
 
     public int size(){
         return width * height;
+    }
+
+    public int countEntities(){
+        return entities.size();
     }
 
     public Map<Coordinate, Entity> getEntities() {
