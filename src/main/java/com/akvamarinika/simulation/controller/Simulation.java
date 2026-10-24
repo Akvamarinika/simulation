@@ -1,9 +1,19 @@
 package com.akvamarinika.simulation.controller;
 
+import com.akvamarinika.simulation.factory.EntityFactory;
+import com.akvamarinika.simulation.model.action.Action;
+import com.akvamarinika.simulation.model.action.SpawnAction;
+import com.akvamarinika.simulation.model.action.SpawnTask;
+import com.akvamarinika.simulation.model.entity.Grass;
+import com.akvamarinika.simulation.model.entity.Herbivore;
 import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.Renderer;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Simulation {
+    private final List<Action> initActions = new ArrayList<>();
     private final Field field;
     private final Renderer renderer;
 
@@ -13,6 +23,17 @@ public class Simulation {
     }
 
     public void start() {
+        init();
         renderer.displayField(field);
+    }
+
+    private void init() {
+        EntityFactory entityFactory = new EntityFactory();
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)));
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 1)));
+
+        for (Action action : initActions){
+            action.execute();
+        }
     }
 }
