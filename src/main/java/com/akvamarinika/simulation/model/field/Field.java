@@ -2,10 +2,7 @@ package com.akvamarinika.simulation.model.field;
 
 import com.akvamarinika.simulation.model.entity.Entity;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class Field {
     private final int height;
@@ -17,15 +14,6 @@ public class Field {
         this.width = width;
     }
 
-    public Optional<Coordinate> getCoordinate(Entity other){
-        for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
-            if (entry.getValue().equals(other)){
-                return Optional.of(entry.getKey());
-            }
-        }
-        return Optional.empty();
-    }
-
     public Optional<Entity> getEntity(Coordinate coordinate){
         if (isWithinBounds(coordinate)){
             Entity entity = entities.get(coordinate);
@@ -35,14 +23,23 @@ public class Field {
         throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
     }
 
+    public Optional<Coordinate> getCoordinate(Entity other){
+        for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
+            if (entry.getValue().equals(other)){
+                return Optional.of(entry.getKey());
+            }
+        }
+        return Optional.empty();
+    }
+
     public void set(Coordinate coordinate, Entity entity){
-        if (isValid(coordinate)){
+        if (isWithinBounds(coordinate)){
             entities.put(coordinate, entity);
         }
     }
 
     public void remove(Coordinate coordinate, Entity entity){
-        if (isValid(coordinate)){
+        if (isWithinBounds(coordinate)){
             entities.remove(coordinate,entity);
         }
 
@@ -76,11 +73,11 @@ public class Field {
         return Collections.unmodifiableMap(entities);
     }
 
-    private boolean isCellEmpty(Coordinate coordinate){
+    public boolean isCellEmpty(Coordinate coordinate){
         return !entities.containsKey(coordinate);
     }
 
-    private boolean isWithinBounds(Coordinate coordinate){
+    public boolean isWithinBounds(Coordinate coordinate){
         boolean isXInBounds = coordinate.x() >= 0 && coordinate.x() < width;
         boolean isYInBounds = coordinate.y() >= 0 && coordinate.y() < height;
         return isXInBounds && isYInBounds;
