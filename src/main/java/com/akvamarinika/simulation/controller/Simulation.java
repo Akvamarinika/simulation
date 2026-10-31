@@ -1,9 +1,7 @@
 package com.akvamarinika.simulation.controller;
 
 import com.akvamarinika.simulation.factory.EntityFactory;
-import com.akvamarinika.simulation.model.action.Action;
-import com.akvamarinika.simulation.model.action.SpawnAction;
-import com.akvamarinika.simulation.model.action.SpawnTask;
+import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.Grass;
 import com.akvamarinika.simulation.model.entity.Herbivore;
 import com.akvamarinika.simulation.model.field.Field;
@@ -22,9 +20,18 @@ public class Simulation {
         this.renderer = renderer;
     }
 
-    public void start() {
+    public void start(){
         init();
-        renderer.displayField(field);
+        try {
+            while (true) {
+                renderer.displayField(field);
+                Action action = new CreatureMovementAction(field);
+                action.execute();
+                Thread.sleep(1000);
+            }
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void init() {

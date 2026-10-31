@@ -1,5 +1,10 @@
 package com.akvamarinika.simulation.model.entity;
 
+import com.akvamarinika.simulation.model.field.Coordinate;
+import com.akvamarinika.simulation.model.field.Field;
+
+import java.util.List;
+
 public abstract class Creature extends Entity {
     private int speed;
     private int health;
@@ -9,7 +14,7 @@ public abstract class Creature extends Entity {
         this.health = health;
     }
 
-    public abstract void makeMove();
+    public abstract void makeMove(Field field, List<Coordinate> path);
 
     public int getSpeed() {
         return speed;
