@@ -32,6 +32,16 @@ public class Field {
         return Optional.empty();
     }
 
+    public <T extends Entity> List<T> getEntitiesBy(Class<T> clazz){
+        List<T> result = new ArrayList<>();
+        for (Entity entity : entities.values()){
+            if (clazz.isInstance(entity)){
+                result.add(clazz.cast(entity));
+            }
+        }
+        return result;
+    }
+
     public void set(Coordinate coordinate, Entity entity){
         if (isWithinBounds(coordinate)){
             entities.put(coordinate, entity);
