@@ -13,13 +13,18 @@ public class Herbivore extends Creature{
 
     @Override
     public void makeMove(Field field, List<Coordinate> path) {
-        System.out.println(path);
+        int speed = this.getSpeed();
+        if (path.isEmpty() || speed <= 0){ // TODO Вынести speed <= 0 (проверять при создании объекта)
+            return;
+        }
+
+        int index = Math.min(speed, path.size()-1);
+        field.set(path.get(index), this);
         field.remove(path.getFirst(), this);
-        field.set(path.get(1), this);
-        System.out.println(path);
     }
 
     private void eatFood(Field field, Coordinate coordinate) {
         //if (!field.isCellEmpty(coordinate)){}
     }
+
 }
