@@ -35,12 +35,13 @@ public class BFSPathFinder implements PathFinder{
         return new ArrayList<>();
     }
 
+    //TODO: сократить количество параметров, очередь не пересоздавать.
     private Queue<Coordinate> getNeighbors(Field field, Coordinate current, Map<Coordinate, Coordinate> cameFrom, Set<Coordinate> visited){
         Queue<Coordinate> neighbors = new LinkedList<>();
 
         for (Coordinate shift : SHIFT_COORDINATES) {
             Coordinate neighbor = new Coordinate(current.x() + shift.x(), current.y() + shift.y());
-            if (field.isWithinBounds(neighbor) && !visited.contains(neighbor)){ // добавить проверку на занятые клетки
+            if (field.isWithinBounds(neighbor) && !visited.contains(neighbor) && isWalkable(field, neighbor)){ // добавить проверку на занятые клетки
                 neighbors.add(neighbor);
                 cameFrom.put(neighbor, current);
                 visited.add(neighbor);
@@ -61,6 +62,15 @@ public class BFSPathFinder implements PathFinder{
 
         Collections.reverse(path);
         return path;
+    }
+
+    private boolean isWalkable(Field field, Coordinate coordinate){
+        if (field.isCellEmpty(coordinate)) {
+            return true;
+        }
+
+        Entity entity = field.getEntity(coordinate).orElse(null);
+        return entity instanceof Grass;
     }
 }
 
