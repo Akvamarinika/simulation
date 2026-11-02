@@ -1,8 +1,6 @@
 package com.akvamarinika.simulation.view;
 
-import com.akvamarinika.simulation.model.entity.Entity;
-import com.akvamarinika.simulation.model.entity.Grass;
-import com.akvamarinika.simulation.model.entity.Herbivore;
+import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
@@ -11,8 +9,6 @@ import java.util.Map;
 
 public class RendererConsole implements Renderer {
     private static final String PLACEHOLDER_FIELD = "*  ";
-    private static final String ROCK = "🏔️ ";
-    private static final String TREE = "🌳 ";
     private static final String PREDATOR = "🐆 ";
     private static final String GROUND = "🟫 ";
     private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
@@ -40,5 +36,7 @@ public class RendererConsole implements Renderer {
     public void initEmojiSprite(){
         sprites.put(Herbivore.class, "🐑 ");
         sprites.put(Grass.class, "🌱 ");
+        sprites.put(Rock.class, "🏔️ ");
+        sprites.put(Tree.class, "🏝️ ");
     }
 }
