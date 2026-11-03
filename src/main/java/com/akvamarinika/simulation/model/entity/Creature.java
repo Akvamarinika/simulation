@@ -16,6 +16,10 @@ public abstract class Creature extends Entity {
 
     public abstract void makeMove(Field field, List<Coordinate> path);
 
+    public abstract Class<? extends Entity> getTargetClass();
+
+    public abstract boolean canWalkOn(Entity entity);
+
     public int getSpeed() {
         return speed;
     }

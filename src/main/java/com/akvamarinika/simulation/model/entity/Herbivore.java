@@ -23,6 +23,16 @@ public class Herbivore extends Creature{
         field.remove(path.getFirst(), this);
     }
 
+    @Override
+    public Class<? extends Entity> getTargetClass() {
+        return Grass.class;
+    }
+
+    @Override
+    public boolean canWalkOn(Entity entity) {
+        return entity instanceof Grass;
+    }
+
     private void eatFood(Field field, Coordinate coordinate) {
         //if (!field.isCellEmpty(coordinate)){}
     }
