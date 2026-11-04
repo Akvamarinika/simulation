@@ -15,21 +15,16 @@ public class CreatureMovementAction implements Action {
         this.field = field;
     }
 
-    //TODO: упростить метод
     @Override
     public void execute() {
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
+
         for (Creature creature : creatures) {
             Optional<Coordinate> optionalCoordinate = field.getCoordinate(creature);
-            if (optionalCoordinate.isEmpty()) {
-                continue;
-            }
-            Coordinate coordinate = optionalCoordinate.get();
-            List<Coordinate> path = bfsPathFinder.findPath(field, coordinate, creature);
-            if (path.isEmpty()) {
-                continue;
-            }
-            creature.makeMove(field, path);
+            optionalCoordinate
+                    .map(coordinate -> bfsPathFinder.findPath(field, coordinate, creature))
+                    .filter(path -> !path.isEmpty())
+                    .ifPresent(path -> creature.makeMove(field, path));
         }
     }
 }
