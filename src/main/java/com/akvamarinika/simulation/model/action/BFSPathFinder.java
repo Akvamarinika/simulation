@@ -1,7 +1,7 @@
 package com.akvamarinika.simulation.model.action;
 
+import com.akvamarinika.simulation.model.entity.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
-import com.akvamarinika.simulation.model.entity.Grass;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
@@ -16,35 +16,43 @@ public class BFSPathFinder implements PathFinder{
     );
 
     @Override
-    public List<Coordinate> findPath(Field field, Coordinate startCoordinate){ //y=5 x=0
+    public List<Coordinate> findPath(Field field, Coordinate startCoordinate, Creature creature){ //y=5 x=0
+        Class<? extends Entity> target = creature.getTargetClass();
+        Queue<Coordinate> coordinates = new ArrayDeque<>();
         Set<Coordinate> visited = new HashSet<>();
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();
+
+        coordinates.add(startCoordinate);
         visited.add(startCoordinate);
-        Queue<Coordinate> coordinates = getNeighbors(field, startCoordinate, cameFrom, visited);
 
         while (!coordinates.isEmpty()) {
             Coordinate current = coordinates.poll();
-            Entity entity = field.getEntity(current).orElse(null);
+            Optional<Entity> entityOptional = field.getEntity(current);
+            boolean isTarget = entityOptional.filter(target::isInstance).isPresent();
 
-            if (entity instanceof Grass){ //прервать поиск
+            if (isTarget){ //прервать поиск
                 return restorePath(cameFrom, current);
-            } else {
-                coordinates.addAll(getNeighbors(field, current, cameFrom, visited));
+            }
+
+            List<Coordinate> neighbors = getNeighbors(field, current, creature);
+            for (Coordinate neighbor : neighbors) {
+                if (!visited.contains(neighbor)){
+                    coordinates.add(neighbor);
+                    cameFrom.put(neighbor, current);
+                    visited.add(neighbor);
+                }
             }
         }
         return new ArrayList<>();
     }
 
-    //TODO: сократить количество параметров, очередь не пересоздавать.
-    private Queue<Coordinate> getNeighbors(Field field, Coordinate current, Map<Coordinate, Coordinate> cameFrom, Set<Coordinate> visited){
-        Queue<Coordinate> neighbors = new LinkedList<>();
+    private List<Coordinate> getNeighbors(Field field, Coordinate current, Creature creature){
+        List<Coordinate> neighbors = new ArrayList<>();
 
         for (Coordinate shift : SHIFT_COORDINATES) {
             Coordinate neighbor = new Coordinate(current.x() + shift.x(), current.y() + shift.y());
-            if (field.isWithinBounds(neighbor) && !visited.contains(neighbor) && isWalkable(field, neighbor)){ // добавить проверку на занятые клетки
+            if (field.isWithinBounds(neighbor) && isWalkable(field, neighbor, creature)){ // добавить проверку на занятые клетки
                 neighbors.add(neighbor);
-                cameFrom.put(neighbor, current);
-                visited.add(neighbor);
             }
         }
         return neighbors;
@@ -64,13 +72,14 @@ public class BFSPathFinder implements PathFinder{
         return path;
     }
 
-    private boolean isWalkable(Field field, Coordinate coordinate){
-        if (field.isCellEmpty(coordinate)) {
+    private boolean isWalkable(Field field, Coordinate coordinate, Creature creature){
+        Optional<Entity> entityOptional = field.getEntity(coordinate);
+        if (entityOptional.isEmpty()) {
             return true;
         }
 
-        Entity entity = field.getEntity(coordinate).orElse(null);
-        return entity instanceof Grass;
+        Entity entity = entityOptional.get();
+        return creature.canWalkOn(entity);
     }
 }
 
