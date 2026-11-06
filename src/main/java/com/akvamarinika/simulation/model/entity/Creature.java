@@ -14,6 +14,9 @@ public abstract class Creature extends Entity {
     }
 
     public abstract void makeMove(Field field, List<Coordinate> path);
+    public int takeDamage(int damage) {
+        return Math.max(0, health - damage);
+    }
 
     public abstract Class<? extends Entity> getTargetClass();
 
@@ -27,8 +30,8 @@ public abstract class Creature extends Entity {
         return health;
     }
 
-    public void setHealth(int health) {
-        this.health = health;
+    public void restoreHealth(int amount) {
+        setHealth(getHealth() + amount);
     }
 
     private void setSpeed(int speed) {
