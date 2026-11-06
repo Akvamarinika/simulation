@@ -3,15 +3,14 @@ package com.akvamarinika.simulation.model.entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
-import java.util.List;
-
 public abstract class Creature extends Entity {
+    private static final int MAX_HEALTH = 100;
     private int speed;
     private int health;
 
     public Creature(int speed, int health) {
-        this.speed = speed;
-        this.health = health;
+        setSpeed(speed); // TODO Проверить корректность
+        setHealth(health);
     }
 
     public abstract void makeMove(Field field, List<Coordinate> path);
@@ -24,15 +23,25 @@ public abstract class Creature extends Entity {
         return speed;
     }
 
-    public void setSpeed(int speed) {
-        this.speed = speed;
-    }
-
     public int getHealth() {
         return health;
     }
 
     public void setHealth(int health) {
         this.health = health;
+    }
+
+    private void setSpeed(int speed) {
+        if (speed <= 0) {
+            throw new IllegalArgumentException("Speed = %d. The creature's speed must be greater than zero!".formatted(speed));
+        }
+
+        this.speed = speed;
+    }
+
+    private void setHealth(int health) {
+        if (health > MAX_HEALTH) {
+            this.health = MAX_HEALTH;
+        } else this.health = Math.max(health, 0);
     }
 }
