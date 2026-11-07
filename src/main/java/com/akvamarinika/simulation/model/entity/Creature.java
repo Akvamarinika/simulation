@@ -13,7 +13,13 @@ public abstract class Creature extends Entity {
         setHealth(health);
     }
 
-    public abstract void makeMove(Field field, List<Coordinate> path);
+    public void makeMove(Field field, Coordinate current, Coordinate destination) {
+        //int index = Math.min(speed, path.size() - 1);
+        //Coordinate destination = path.get(index);
+        field.remove(current, this);
+        field.set(destination, this);
+    }
+
     public int takeDamage(int damage) {
         return Math.max(0, health - damage);
     }
