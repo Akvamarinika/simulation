@@ -18,6 +18,8 @@ public abstract class Creature extends Entity {
         return Math.max(0, health - damage);
     }
 
+    public abstract boolean tryInteractWith(Entity entity);
+
     public abstract Class<? extends Entity> getTargetClass();
 
     public abstract boolean canWalkOn(Entity entity);

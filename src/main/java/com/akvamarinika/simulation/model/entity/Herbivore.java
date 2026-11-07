@@ -1,26 +1,20 @@
 package com.akvamarinika.simulation.model.entity;
 
-import com.akvamarinika.simulation.model.field.Coordinate;
-import com.akvamarinika.simulation.model.field.Field;
+public class Herbivore extends Creature {
+    private static final int GRASS_HP_RESTORE = 20;
 
-import java.util.List;
-
-public class Herbivore extends Creature{
-
-    public Herbivore(int speed, int health){
+    public Herbivore(int speed, int health) {
         super(speed, health);
     }
 
     @Override
-    public void makeMove(Field field, List<Coordinate> path) {
-        int speed = this.getSpeed();
-        if (path.isEmpty() || speed <= 0){ // TODO Вынести speed <= 0 (проверять при создании объекта)
-            return;
+    public boolean tryInteractWith(Entity entity) {
+        if (entity instanceof Grass grass) {
+            eat(grass);
+            return true;
         }
 
-        int index = Math.min(speed, path.size()-1);
-        field.set(path.get(index), this);
-        field.remove(path.getFirst(), this);
+        return false;
     }
 
     @Override
@@ -33,8 +27,7 @@ public class Herbivore extends Creature{
         return entity instanceof Grass;
     }
 
-    private void eatFood(Field field, Coordinate coordinate) {
-        //if (!field.isCellEmpty(coordinate)){}
+    private void eat(Grass grass) {
+        this.restoreHealth(GRASS_HP_RESTORE);
     }
-
 }

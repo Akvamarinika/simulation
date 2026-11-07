@@ -1,6 +1,7 @@
 package com.akvamarinika.simulation.model.action;
 
 import com.akvamarinika.simulation.model.entity.Creature;
+import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
@@ -24,7 +25,28 @@ public class CreatureMovementAction implements Action {
             optionalCoordinate
                     .map(coordinate -> bfsPathFinder.findPath(field, coordinate, creature))
                     .filter(path -> !path.isEmpty())
-                    .ifPresent(path -> creature.makeMove(field, path));
+                    .ifPresent(path -> this.performStep(path, creature));
         }
+    }
+
+    private void performStep(List<Coordinate> path, Creature creature) {
+        Coordinate current = path.getFirst();
+        Coordinate destination = this.getNextStep(path, creature);
+        if (canMove(destination, creature)) {
+            creature.makeMove(field, current, destination);
+        }
+    }
+
+    private Coordinate getNextStep(List<Coordinate> path, Creature creature) {
+        int speed = creature.getSpeed();
+        int index = Math.min(speed, path.size() - 1);
+        return path.get(index);
+    }
+
+    private boolean canMove(Coordinate destination, Creature creature) {
+        Optional<Entity> entityOptional = field.getEntity(destination);
+        return entityOptional
+                .map(creature::tryInteractWith)
+                .orElse(true);
     }
 }
