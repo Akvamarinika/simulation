@@ -2,10 +2,7 @@ package com.akvamarinika.simulation.controller;
 
 import com.akvamarinika.simulation.factory.EntityFactory;
 import com.akvamarinika.simulation.model.action.*;
-import com.akvamarinika.simulation.model.entity.Grass;
-import com.akvamarinika.simulation.model.entity.Herbivore;
-import com.akvamarinika.simulation.model.entity.Rock;
-import com.akvamarinika.simulation.model.entity.Tree;
+import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.Renderer;
 
@@ -39,9 +36,10 @@ public class Simulation {
     private void init() {
         EntityFactory entityFactory = new EntityFactory();
         initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 1)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 5)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 5)));
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 5)));
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 8)));
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 8)));
+        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Predator.class, 1)));
 
         for (Action action : initActions){
             action.execute();

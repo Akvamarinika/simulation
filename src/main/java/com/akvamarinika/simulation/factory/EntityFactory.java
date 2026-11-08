@@ -10,6 +10,7 @@ public class EntityFactory {
 
     public EntityFactory() {
         entities.put(Herbivore.class, new Herbivore(1, 100));
+        entities.put(Predator.class, new Predator(1, 100));
         entities.put(Grass.class, new Grass());
         entities.put(Rock.class, new Rock());
         entities.put(Tree.class, new Tree());
