@@ -20,8 +20,9 @@ public abstract class Creature extends Entity {
         field.set(destination, this);
     }
 
-    public int takeDamage(int damage) {
-        return Math.max(0, health - damage);
+    public void takeDamage(int damage) {
+        int health = Math.max(0, this.health - damage);
+        setHealth(health);
     }
 
     public abstract boolean tryInteractWith(Entity entity);
