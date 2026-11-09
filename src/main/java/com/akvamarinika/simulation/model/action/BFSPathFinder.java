@@ -52,6 +52,8 @@ public class BFSPathFinder implements PathFinder{
         for (Coordinate shift : SHIFT_COORDINATES) {
             Coordinate neighbor = new Coordinate(current.x() + shift.x(), current.y() + shift.y());
             if (field.isWithinBounds(neighbor) && isWalkable(field, neighbor, creature)){ // добавить проверку на занятые клетки
+
+            if (field.isWithinBounds(neighbor) && (isTarget(field, neighbor, creature) || isWalkable(field, neighbor, creature))){ // добавить проверку на занятые клетки
                 neighbors.add(neighbor);
             }
         }
@@ -70,6 +72,12 @@ public class BFSPathFinder implements PathFinder{
 
         Collections.reverse(path);
         return path;
+    }
+
+    private boolean isTarget(Field field, Coordinate coordinate, Creature creature){
+        Class<? extends Entity> target = creature.getTargetClass();
+        Optional<Entity> entityOptional = field.getEntity(coordinate);
+        return entityOptional.filter(target::isInstance).isPresent();
     }
 
     private boolean isWalkable(Field field, Coordinate coordinate, Creature creature){
