@@ -21,6 +21,8 @@ public class Simulation {
 
     public void start(){
         init();
+    public void start() {
+        populateField();
         try {
             while (true) {
                 renderer.displayField(field);
@@ -33,15 +35,17 @@ public class Simulation {
         }
     }
 
-    private void init() {
+    private void populateField() {
         EntityFactory entityFactory = new EntityFactory();
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 5)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 8)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 8)));
-        initActions.add(new SpawnAction(field, entityFactory, new SpawnTask(Predator.class, 1)));
+        List<Action> initActions = List.of(
+                new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)),
+                new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 5)),
+                new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 8)),
+                new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 8)),
+                new SpawnAction(field, entityFactory, new SpawnTask(Predator.class, 1))
+        );
 
-        for (Action action : initActions){
+        for (Action action : initActions) {
             action.execute();
         }
     }
