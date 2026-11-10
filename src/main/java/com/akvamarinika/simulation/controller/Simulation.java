@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Simulation {
-    private final List<Action> initActions = new ArrayList<>();
+    private final List<Action> turnActions = new ArrayList<>();
     private final Field field;
     private final Renderer renderer;
 
@@ -19,15 +19,12 @@ public class Simulation {
         this.renderer = renderer;
     }
 
-    public void start(){
-        init();
     public void start() {
         populateField();
+        configureTurnActions();
         try {
             while (true) {
-                renderer.displayField(field);
-                Action action = new CreatureMovementAction(field);
-                action.execute();
+                nextTurn();
                 Thread.sleep(1000);
             }
         } catch (InterruptedException e) {
@@ -46,6 +43,18 @@ public class Simulation {
         );
 
         for (Action action : initActions) {
+            action.execute();
+        }
+    }
+
+    private void configureTurnActions() {
+        turnActions.clear();
+        turnActions.add(new CreatureMovementAction(field));
+    }
+
+    private void nextTurn() {
+        renderer.displayField(field);
+        for (Action action : turnActions) {
             action.execute();
         }
     }
