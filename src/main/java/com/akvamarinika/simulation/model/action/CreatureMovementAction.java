@@ -22,6 +22,10 @@ public class CreatureMovementAction implements Action {
 
         for (Creature creature : creatures) {
             Optional<Coordinate> optionalCoordinate = field.getCoordinate(creature);
+            if (optionalCoordinate.isEmpty() || creature.isDead()) {
+                continue;
+            }
+
             optionalCoordinate
                     .map(coordinate -> bfsPathFinder.findPath(field, coordinate, creature))
                     .filter(path -> !path.isEmpty())
@@ -32,7 +36,8 @@ public class CreatureMovementAction implements Action {
     private void performStep(List<Coordinate> path, Creature creature) {
         Coordinate current = path.getFirst();
         Coordinate destination = this.getNextStep(path, creature);
-        if (canMove(destination, creature)) {
+
+        if (interact(destination, creature)) {
             creature.makeMove(field, current, destination);
         }
     }
