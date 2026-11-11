@@ -50,6 +50,7 @@ public class Simulation {
     private void configureTurnActions() {
         turnActions.clear();
         turnActions.add(new CreatureMovementAction(field));
+        turnActions.add(new RemoveDeadCreaturesAction(field));
     }
 
     private void nextTurn() {

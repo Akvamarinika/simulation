@@ -42,6 +42,9 @@ public abstract class Creature extends Entity {
     public void restoreHealth(int amount) {
         setHealth(getHealth() + amount);
     }
+     public boolean isDead(){
+        return this.getHealth() == 0;
+     }
 
     private void setSpeed(int speed) {
         if (speed <= 0) {
