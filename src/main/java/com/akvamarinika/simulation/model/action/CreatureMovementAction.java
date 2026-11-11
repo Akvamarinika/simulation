@@ -2,6 +2,7 @@ package com.akvamarinika.simulation.model.action;
 
 import com.akvamarinika.simulation.model.entity.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
+import com.akvamarinika.simulation.model.entity.InteractionStatus;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
@@ -36,8 +37,9 @@ public class CreatureMovementAction implements Action {
     private void performStep(List<Coordinate> path, Creature creature) {
         Coordinate current = path.getFirst();
         Coordinate destination = this.getNextStep(path, creature);
+        InteractionStatus status = interact(destination, creature);
 
-        if (interact(destination, creature)) {
+        if (status == InteractionStatus.CAN_MOVE) {
             creature.makeMove(field, current, destination);
         }
     }
@@ -48,10 +50,10 @@ public class CreatureMovementAction implements Action {
         return path.get(index);
     }
 
-    private boolean canMove(Coordinate destination, Creature creature) {
+    private InteractionStatus interact(Coordinate destination, Creature creature) {
         Optional<Entity> entityOptional = field.getEntity(destination);
         return entityOptional
                 .map(creature::tryInteractWith)
-                .orElse(true);
+                .orElse(InteractionStatus.NONE);
     }
 }

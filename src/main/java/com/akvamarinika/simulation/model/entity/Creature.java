@@ -25,7 +25,7 @@ public abstract class Creature extends Entity {
         setHealth(health);
     }
 
-    public abstract boolean tryInteractWith(Entity entity);
+    public abstract InteractionStatus tryInteractWith(Entity entity);
 
     public abstract Class<? extends Entity> getTargetClass();
 
