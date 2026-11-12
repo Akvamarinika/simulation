@@ -4,21 +4,22 @@ import com.akvamarinika.simulation.model.entity.*;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public class EntityFactory {
-    private final Map<Class<? extends Entity>, Entity> entities = new HashMap<>();
+    private final Map<Class<? extends Entity>, Supplier<Entity>> suppliers = new HashMap<>();
 
     public EntityFactory() {
-        entities.put(Herbivore.class, new Herbivore(1, 100));
-        entities.put(Predator.class, new Predator(1, 100));
-        entities.put(Grass.class, new Grass());
-        entities.put(Rock.class, new Rock());
-        entities.put(Tree.class, new Tree());
+        suppliers.put(Herbivore.class, () -> new Herbivore(1, 100));
+        suppliers.put(Predator.class, () -> new Predator(1, 100));
+        suppliers.put(Grass.class, Grass::new);
+        suppliers.put(Rock.class, Rock::new);
+        suppliers.put(Tree.class, Tree::new);
     }
 
     public Entity create(Class<? extends Entity> clazz) {
-        if (entities.containsKey(clazz)) {
-            return entities.get(clazz);
+        if (suppliers.containsKey(clazz)) {
+            return suppliers.get(clazz).get();
         }
 
         throw new IllegalArgumentException(String.format("Unsupported entity type: %s", clazz.getSimpleName()));
