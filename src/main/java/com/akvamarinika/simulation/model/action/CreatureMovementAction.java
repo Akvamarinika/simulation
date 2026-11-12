@@ -39,7 +39,7 @@ public class CreatureMovementAction implements Action {
         Coordinate destination = this.getNextStep(path, creature);
         InteractionStatus status = interact(destination, creature);
 
-        if (status == InteractionStatus.CAN_MOVE) {
+        if (status == InteractionStatus.NONE || status == InteractionStatus.CAN_MOVE) {
             creature.makeMove(field, current, destination);
         }
     }

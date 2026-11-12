@@ -14,7 +14,7 @@ public class Herbivore extends Creature {
             return InteractionStatus.CAN_MOVE;
         }
 
-        return InteractionStatus.CANNOT_MOVE;
+        return InteractionStatus.NONE;
     }
 
     @Override
