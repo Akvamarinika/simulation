@@ -7,7 +7,7 @@ import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.*;
 
-public class BFSPathFinder implements PathFinder{
+public class BfsPathFinder implements PathFinder{
     private static final List<Coordinate> SHIFT_COORDINATES = List.of(
             new Coordinate(1, 0),
             new Coordinate(-1, 0),
@@ -29,7 +29,8 @@ public class BFSPathFinder implements PathFinder{
             Coordinate current = coordinates.poll();
             Optional<Entity> entityOptional = field.getEntity(current);
             boolean isTarget = entityOptional.filter(target::isInstance).isPresent();
-
+            //System.out.println("Creature: " + creature);
+            //System.out.println("isTarget: " + isTarget);
             if (isTarget){ //прервать поиск
                 return restorePath(cameFrom, current);
             }
@@ -48,12 +49,14 @@ public class BFSPathFinder implements PathFinder{
 
     private List<Coordinate> getNeighbors(Field field, Coordinate current, Creature creature){
         List<Coordinate> neighbors = new ArrayList<>();
+        //System.out.println("Creature: " + creature);
+        //System.out.println("Coordinate: " + current);
 
         for (Coordinate shift : SHIFT_COORDINATES) {
             Coordinate neighbor = new Coordinate(current.x() + shift.x(), current.y() + shift.y());
-            if (field.isWithinBounds(neighbor) && isWalkable(field, neighbor, creature)){ // добавить проверку на занятые клетки
 
             if (field.isWithinBounds(neighbor) && (isTarget(field, neighbor, creature) || isWalkable(field, neighbor, creature))){ // добавить проверку на занятые клетки
+                //System.out.println("neighbor: " + neighbor);
                 neighbors.add(neighbor);
             }
         }

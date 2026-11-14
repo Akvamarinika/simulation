@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public class CreatureMovementAction implements Action {
     private final Field field;
-    private final BFSPathFinder bfsPathFinder = new BFSPathFinder();
+    private final BfsPathFinder bfsPathFinder = new BfsPathFinder();
 
     public CreatureMovementAction(Field field) {
         this.field = field;
