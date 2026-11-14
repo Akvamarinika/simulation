@@ -9,26 +9,89 @@ import com.akvamarinika.simulation.view.Renderer;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.akvamarinika.simulation.controller.SimulationStatus.*;
+
 public class Simulation {
     private final List<Action> turnActions = new ArrayList<>();
     private final Field field;
     private final Renderer renderer;
+    private final InputConsole input;
+    private final Object monitor = new Object();
+    private SimulationStatus status = SimulationStatus.RUNNING;
 
-    public Simulation(Field field, Renderer renderer) {
+    public Simulation(Field field, Renderer renderer, InputConsole input) {
         this.field = field;
         this.renderer = renderer;
+        this.input = input;
     }
 
     public void start() {
         populateField();
         configureTurnActions();
-        try {
-            while (true) {
-                nextTurn();
-                Thread.sleep(1000);
+
+        Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                SimulationStatus simulationStatus;
+
+                while (!Thread.currentThread().isInterrupted()) {
+                    try {
+                        synchronized (monitor){
+                            while (status == PAUSED){
+                                monitor.wait();
+                            }
+                            simulationStatus = status;
+                        }
+
+                        switch (simulationStatus ) {
+                            case STEP_REQUESTED -> nextTurn();
+                            case RUNNING -> {nextTurn(); Thread.sleep(1000);}
+                            case STOPPED -> Thread.currentThread().interrupt();
+                        }
+
+                        synchronized (monitor){
+                            if (status == STEP_REQUESTED){
+                                status = SimulationStatus.PAUSED;
+                            }
+                        }
+
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
             }
+        });
+
+        thread.start();
+
+        while (true) {
+            String symbol = input.readSymbol();
+            synchronized (monitor) {
+                if (symbol.equals("p")) {
+                    status = SimulationStatus.PAUSED;
+                }
+
+                if (status == SimulationStatus.PAUSED && symbol.equals("n")) {
+                    status = STEP_REQUESTED;
+                    monitor.notify();
+                }
+
+                if (symbol.equals("s")) {
+                    status = SimulationStatus.RUNNING;
+                    monitor.notify();
+                }
+
+                if (symbol.equals("q")) {
+                    status = STOPPED;
+                    monitor.notify();
+                    break;
+                }
+            }
+        }
+        try {
+            thread.join();
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            Thread.currentThread().interrupt();
         }
     }
 
@@ -53,7 +116,7 @@ public class Simulation {
         turnActions.add(new RemoveDeadCreaturesAction(field));
     }
 
-    private void nextTurn() {
+    public void nextTurn() {
         renderer.displayField(field);
         for (Action action : turnActions) {
             action.execute();
