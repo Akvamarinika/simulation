@@ -15,6 +15,7 @@ public class Simulation {
     private final List<Action> turnActions = new ArrayList<>();
     private final Field field;
     private final Renderer renderer;
+    private int moveCounter = 0;
     private final InputConsole input;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.RUNNING;
@@ -50,6 +51,8 @@ public class Simulation {
                         switch (simulationStatus ) {
                             case STEP_REQUESTED -> nextTurn();
                             case RUNNING -> {nextTurn(); Thread.sleep(1000);}
+                            case STEP_REQUESTED -> {nextTurn(); moveCounter++;}
+                            case RUNNING -> {nextTurn(); moveCounter++; Thread.sleep(1000);}
                             case STOPPED -> Thread.currentThread().interrupt();
                         }
 
@@ -101,11 +104,6 @@ public class Simulation {
 
     private void populateField() {
         List<Action> initActions = List.of(
-                new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)),
-                new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 5)),
-                new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 8)),
-                new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 8)),
-                new SpawnAction(field, entityFactory, new SpawnTask(Predator.class, 1))
                 new SpawnAction(entitySpawn, new SpawnTask(Herbivore.class, 1)),
                 new SpawnAction(entitySpawn, new SpawnTask(Grass.class, 5)),
                 new SpawnAction(entitySpawn, new SpawnTask(Rock.class, 8)),
@@ -127,6 +125,7 @@ public class Simulation {
 
     public void nextTurn() {
         renderer.displayField(field);
+        renderer.displayMoveCounter(moveCounter);
         for (Action action : turnActions) {
             action.execute();
         }

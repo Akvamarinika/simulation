@@ -38,6 +38,9 @@ public class RendererConsole implements Renderer {
         }
 
         System.out.println(sb);
+
+    public void displayMoveCounter(int counter){
+        System.out.printf("Текущий ход: %d%n", counter);
     }
 
     public void initEmojiSprite(){
