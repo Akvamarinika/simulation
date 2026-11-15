@@ -18,11 +18,15 @@ public class Simulation {
     private final InputConsole input;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.RUNNING;
+    private final EntitySpawn entitySpawn;
 
     public Simulation(Field field, Renderer renderer, InputConsole input) {
         this.field = field;
         this.renderer = renderer;
         this.input = input;
+        //TODO: подумать, что можно сделать с созданием этих объектов:
+        EntityFactory entityFactory = new EntityFactory();
+        entitySpawn = new EntitySpawn(field, entityFactory);
     }
 
     public void start() {
@@ -96,13 +100,17 @@ public class Simulation {
     }
 
     private void populateField() {
-        EntityFactory entityFactory = new EntityFactory();
         List<Action> initActions = List.of(
                 new SpawnAction(field, entityFactory, new SpawnTask(Herbivore.class, 1)),
                 new SpawnAction(field, entityFactory, new SpawnTask(Grass.class, 5)),
                 new SpawnAction(field, entityFactory, new SpawnTask(Rock.class, 8)),
                 new SpawnAction(field, entityFactory, new SpawnTask(Tree.class, 8)),
                 new SpawnAction(field, entityFactory, new SpawnTask(Predator.class, 1))
+                new SpawnAction(entitySpawn, new SpawnTask(Herbivore.class, 1)),
+                new SpawnAction(entitySpawn, new SpawnTask(Grass.class, 5)),
+                new SpawnAction(entitySpawn, new SpawnTask(Rock.class, 8)),
+                new SpawnAction(entitySpawn, new SpawnTask(Tree.class, 8)),
+                new SpawnAction(entitySpawn, new SpawnTask(Predator.class, 1))
         );
 
         for (Action action : initActions) {
@@ -114,6 +122,7 @@ public class Simulation {
         turnActions.clear();
         turnActions.add(new CreatureMovementAction(field));
         turnActions.add(new RemoveDeadCreaturesAction(field));
+        turnActions.add(new RespawnGrassAction(field, entitySpawn));
     }
 
     public void nextTurn() {
