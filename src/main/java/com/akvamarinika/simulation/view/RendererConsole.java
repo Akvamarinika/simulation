@@ -5,7 +5,9 @@ import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class RendererConsole implements Renderer {
     private static final String PLACEHOLDER_FIELD = "*  ";
@@ -38,15 +40,40 @@ public class RendererConsole implements Renderer {
         }
 
         System.out.println(sb);
+        displayCreaturesInfo(field);
+    }
 
     public void displayMoveCounter(int counter){
         System.out.printf("Текущий ход: %d%n", counter);
     }
 
-    public void initEmojiSprite(){
+    private void initEmojiSprite(){
         sprites.put(Herbivore.class, "🐑 ");
+        sprites.put(Predator.class, "🐆 ");
         sprites.put(Grass.class, "🌱 ");
         sprites.put(Rock.class, "🏔️ ");
         sprites.put(Tree.class, "🏝️ ");
+    }
+
+    private void displayCreaturesInfo(Field field) {
+        List<Creature> creatures = field.getEntitiesBy(Creature.class);
+        StringBuilder sb = new StringBuilder("--- Состояние существ ---\n");
+        for (Creature creature : creatures) {
+            Optional<Coordinate> optionalCoordinate = field.getCoordinate(creature);
+            optionalCoordinate
+                    .ifPresent(coordinate -> sb.append(formatCreatureInfo(creature, coordinate)).append("\n"));
+        }
+
+        System.out.println(sb);
+    }
+
+    private String formatCreatureInfo(Creature creature, Coordinate coordinate) {
+        int health = creature.getHealth();
+        Class<? extends Creature> clazz = creature.getClass();
+        return String.format("%s %s %s HP: %d",
+                sprites.get(clazz),
+                clazz.getSimpleName(),
+                coordinate,
+                health);
     }
 }
