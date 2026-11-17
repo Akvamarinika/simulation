@@ -42,6 +42,17 @@ public class Field {
         return result;
     }
 
+    public <T extends Entity> List<Coordinate> getCoordinatesBy(Class<T> clazz){
+        List<Coordinate> result = new ArrayList<>();
+        for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
+            Entity entity = entry.getValue();
+            if (clazz.isInstance(entity)){
+                result.add(entry.getKey());
+            }
+        }
+        return result;
+    }
+
     public void set(Coordinate coordinate, Entity entity){
         if (isWithinBounds(coordinate)){
             entities.put(coordinate, entity);
