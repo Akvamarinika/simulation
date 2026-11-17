@@ -4,5 +4,6 @@ import com.akvamarinika.simulation.model.field.Coordinate;
 
 public record Node(
         Coordinate coordinate,
-        int cost
+        int cost,
+        int priority
 ) { }

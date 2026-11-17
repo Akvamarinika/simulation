@@ -17,11 +17,18 @@ public class AstarPathFinder implements PathFinder {
 
     @Override
     public List<Coordinate> findPath(Field field, Coordinate startCoordinate, Creature creature) {
-        Queue<Node> nodes = new PriorityQueue<>(Comparator.comparingInt(Node::cost));
+        Class<? extends Entity> target = creature.getTargetClass();
+        Queue<Node> nodes = new PriorityQueue<>(Comparator.comparingInt(Node::priority));
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();
         Map<Coordinate, Integer> costSoFar = new HashMap<>();
+        List<Coordinate> targets =  field.getCoordinatesBy(target);
 
-        nodes.add(new Node(startCoordinate, 0));
+        if (targets.isEmpty()) {
+            return List.of();
+        }
+
+        int startHeuristic = estimateDistanceNearestTarget(startCoordinate, targets);
+        nodes.add(new Node(startCoordinate, 0, startHeuristic));
         costSoFar.put(startCoordinate, 0);
 
         while (!nodes.isEmpty()) {
@@ -31,19 +38,21 @@ public class AstarPathFinder implements PathFinder {
                 continue;
             }
 
-            boolean isTarget = isTarget(field, currentCoordinate, creature);
-            if (isTarget) {
+            if (targets.contains(currentCoordinate)) {
                 return restorePath(cameFrom, currentCoordinate);
             }
 
             List<Coordinate> coordinates = getNeighbors(field, currentCoordinate, creature);
             for (Coordinate neighbor : coordinates) {
-                int newCost = currentNode.cost() + 1;
+                int movementCost = getMovementCost(currentNode, neighbor);
+                int newCost = currentNode.cost() + movementCost;
+                int newHeuristic = estimateDistanceNearestTarget(neighbor, targets);
+                int priority = newCost + newHeuristic;
 
                 // первый найденный путь до соседа
                 if (!costSoFar.containsKey(neighbor)) {
                     costSoFar.put(neighbor, newCost);
-                    nodes.add(new Node(neighbor, newCost));
+                    nodes.offer(new Node(neighbor, newCost, priority));
                     cameFrom.put(neighbor, currentCoordinate);
                     continue;
                 }
@@ -51,12 +60,28 @@ public class AstarPathFinder implements PathFinder {
                 // найден более короткий путь
                 if (costSoFar.get(neighbor) > newCost) {
                     costSoFar.put(neighbor, newCost);
-                    nodes.add(new Node(neighbor, newCost));
+                    nodes.offer(new Node(neighbor, newCost, priority));
                     cameFrom.put(neighbor, currentCoordinate);
                 }
             }
         }
         return List.of();
+    }
+
+    private int getMovementCost(Node from, Coordinate to) {
+        return 1;
+    }
+
+    private int estimateDistanceNearestTarget(Coordinate from, List<Coordinate> coordinates){
+        int minDistance = Integer.MAX_VALUE;
+
+        for (Coordinate coordinate : coordinates){
+            int distance = calculateManhattanDistance(from, coordinate);
+            if (distance < minDistance) {
+                minDistance = distance;
+            }
+        }
+        return minDistance;
     }
 
     private List<Coordinate> restorePath(Map<Coordinate, Coordinate> cameFrom, Coordinate target) {
@@ -99,5 +124,9 @@ public class AstarPathFinder implements PathFinder {
 
         Entity entity = optionalEntity.get();
         return creature.canWalkOn(entity);
+    }
+
+    private int calculateManhattanDistance(Coordinate current, Coordinate target) {
+        return Math.abs(current.x() - target.x()) + Math.abs(current.y() - target.y());
     }
 }

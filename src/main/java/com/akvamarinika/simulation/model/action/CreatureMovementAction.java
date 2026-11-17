@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public class CreatureMovementAction implements Action {
     private final Field field;
-    private final BfsPathFinder bfsPathFinder = new BfsPathFinder();
+    private final PathFinder pathFinder = new AstarPathFinder();
 
     public CreatureMovementAction(Field field) {
         this.field = field;
@@ -28,7 +28,7 @@ public class CreatureMovementAction implements Action {
             }
 
             optionalCoordinate
-                    .map(coordinate -> bfsPathFinder.findPath(field, coordinate, creature))
+                    .map(coordinate -> pathFinder.findPath(field, coordinate, creature))
                     .filter(path -> !path.isEmpty())
                     .ifPresent(path -> this.performStep(path, creature));
         }
