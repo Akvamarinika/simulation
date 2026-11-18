@@ -121,6 +121,7 @@ public class Simulation {
         turnActions.add(new CreatureMovementAction(field));
         turnActions.add(new RemoveDeadCreaturesAction(field));
         turnActions.add(new RespawnGrassAction(field, entitySpawn));
+        turnActions.add(new HungerAction(field));
     }
 
     public void nextTurn() {

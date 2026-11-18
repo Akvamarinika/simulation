@@ -34,20 +34,18 @@ public class CreatureMovementAction implements Action {
         }
     }
 
+    // индекс координаты в path совпадает с количеством шагов от начальной координаты
     private void performStep(List<Coordinate> path, Creature creature) {
         Coordinate current = path.getFirst();
-        Coordinate destination = this.getNextStep(path, creature);
+        int speed = creature.getSpeed();
+        int stepsToMove = Math.min(speed, path.size() - 1);
+        Coordinate destination = path.get(stepsToMove);
         InteractionStatus status = interact(destination, creature);
 
         if (status == InteractionStatus.NONE || status == InteractionStatus.CAN_MOVE) {
             creature.makeMove(field, current, destination);
+            creature.setCurrentStepCount(stepsToMove);
         }
-    }
-
-    private Coordinate getNextStep(List<Coordinate> path, Creature creature) {
-        int speed = creature.getSpeed();
-        int index = Math.min(speed, path.size() - 1);
-        return path.get(index);
     }
 
     private InteractionStatus interact(Coordinate destination, Creature creature) {
