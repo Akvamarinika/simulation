@@ -49,8 +49,6 @@ public class Simulation {
                         }
 
                         switch (simulationStatus ) {
-                            case STEP_REQUESTED -> nextTurn();
-                            case RUNNING -> {nextTurn(); Thread.sleep(1000);}
                             case STEP_REQUESTED -> {nextTurn(); moveCounter++;}
                             case RUNNING -> {nextTurn(); moveCounter++; Thread.sleep(1000);}
                             case STOPPED -> Thread.currentThread().interrupt();
@@ -118,6 +116,7 @@ public class Simulation {
 
     private void configureTurnActions() {
         turnActions.clear();
+        turnActions.add(new ResetTurnAction(field));
         turnActions.add(new CreatureMovementAction(field));
         turnActions.add(new RemoveDeadCreaturesAction(field));
         turnActions.add(new RespawnGrassAction(field, entitySpawn));
