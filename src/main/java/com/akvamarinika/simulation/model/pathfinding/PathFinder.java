@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.model.action;
+package com.akvamarinika.simulation.model.pathfinding;
 
 import com.akvamarinika.simulation.model.entity.Creature;
 import com.akvamarinika.simulation.model.field.Coordinate;

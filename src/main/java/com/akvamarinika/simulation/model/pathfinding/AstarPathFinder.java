@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.model.action;
+package com.akvamarinika.simulation.model.pathfinding;
 
 import com.akvamarinika.simulation.model.entity.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
@@ -21,7 +21,7 @@ public class AstarPathFinder implements PathFinder {
         Queue<Node> nodes = new PriorityQueue<>(Comparator.comparingInt(Node::priority));
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();
         Map<Coordinate, Integer> costSoFar = new HashMap<>();
-        List<Coordinate> targets =  field.getCoordinatesBy(target);
+        List<Coordinate> targets = field.getCoordinatesBy(target);
 
         if (targets.isEmpty()) {
             return List.of();
