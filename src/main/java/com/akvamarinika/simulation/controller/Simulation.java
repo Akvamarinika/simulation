@@ -4,6 +4,7 @@ import com.akvamarinika.simulation.factory.EntityFactory;
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.view.InputConsole;
 import com.akvamarinika.simulation.view.Renderer;
 
 import java.util.ArrayList;
@@ -70,23 +71,23 @@ public class Simulation {
         thread.start();
 
         while (true) {
-            String symbol = input.readSymbol();
+            Command command = input.readSymbol();
             synchronized (monitor) {
-                if (symbol.equals("p")) {
+                if (command == Command.PAUSE) {
                     status = SimulationStatus.PAUSED;
                 }
 
-                if (status == SimulationStatus.PAUSED && symbol.equals("n")) {
+                if (status == SimulationStatus.PAUSED && command == Command.PAUSE) {
                     status = STEP_REQUESTED;
                     monitor.notify();
                 }
 
-                if (symbol.equals("s")) {
+                if (command == Command.START) {
                     status = SimulationStatus.RUNNING;
                     monitor.notify();
                 }
 
-                if (symbol.equals("q")) {
+                if (command == Command.QUIT) {
                     status = STOPPED;
                     monitor.notify();
                     break;
