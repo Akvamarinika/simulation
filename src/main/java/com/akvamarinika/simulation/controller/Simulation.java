@@ -112,18 +112,9 @@ public class Simulation {
         }
     }
 
-    private void configureTurnActions() {
-        turnActions.clear();
-        turnActions.add(new ResetTurnAction(field));
-        turnActions.add(new CreatureMovementAction(field));
-        turnActions.add(new RemoveDeadCreaturesAction(field));
-        turnActions.add(new RespawnGrassAction(field, entitySpawn));
-        turnActions.add(new HungerAction(field));
-    }
-
     public void nextTurn() {
-        renderer.displayField(field);
-        renderer.displayMoveCounter(moveCounter);
+        renderer.render(field, moveCounter);
+
         for (Action action : turnActions) {
             action.execute();
         }

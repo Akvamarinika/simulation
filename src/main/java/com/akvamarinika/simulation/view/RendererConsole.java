@@ -4,14 +4,9 @@ import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class RendererConsole implements Renderer {
-    private static final String PLACEHOLDER_FIELD = "*  ";
-    private static final String PREDATOR = "🐆 ";
     private static final String GROUND = "🟫 ";
     private static final String RESET = "\u001B[0m\n";
     private static final String SAND_BACKGROUND = "\u001B[48;5;186m";
@@ -22,15 +17,21 @@ public class RendererConsole implements Renderer {
         initEmojiSprite();
     }
 
-    public void displayField(Field field) {
+    public void render(Field field, int moveCounter){
+        displayField(field);
+        displayCreaturesInfo(field);
+        displayMoveCounter(moveCounter);
+    }
+
+    private void displayField(Field field) {
         StringBuilder sb = new StringBuilder(field.size());
         for (int y = 0; y < field.getHeight(); y++) {
             for (int x = 0; x < field.getWidth(); x++) {
                 Coordinate coordinate = new Coordinate(x, y);
                 String sprite = field.getEntity(coordinate)
-                                .map(entity -> sprites.get(entity.getClass()))
-                                .orElse(GROUND);
-                if (x == field.getWidth() - 1){
+                        .map(entity -> sprites.get(entity.getClass()))
+                        .orElse(GROUND);
+                if (x == field.getWidth() - 1) {
                     sprite = sprite.trim();
                 }
                 sb.append(SAND_BACKGROUND);
@@ -40,14 +41,13 @@ public class RendererConsole implements Renderer {
         }
 
         System.out.println(sb);
-        displayCreaturesInfo(field);
     }
 
-    public void displayMoveCounter(int counter){
+    private void displayMoveCounter(int counter) {
         System.out.printf("Текущий ход: %d%n", counter);
     }
 
-    private void initEmojiSprite(){
+    private void initEmojiSprite() {
         sprites.put(Herbivore.class, "🐑 ");
         sprites.put(Predator.class, "🐆 ");
         sprites.put(Grass.class, "🌱 ");

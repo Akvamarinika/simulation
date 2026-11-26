@@ -2,7 +2,7 @@ package com.akvamarinika.simulation.view;
 
 import com.akvamarinika.simulation.model.field.Field;
 
+@FunctionalInterface
 public interface Renderer {
-    void displayField(Field field);
-    void displayMoveCounter(int moveCounter);
+    void render(Field field, int moveCounter);
 }
