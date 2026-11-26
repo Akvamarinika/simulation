@@ -1,34 +1,31 @@
 package com.akvamarinika.simulation.controller;
 
-import com.akvamarinika.simulation.factory.EntityFactory;
+import com.akvamarinika.simulation.factory.SimulationContext;
 import com.akvamarinika.simulation.model.action.*;
-import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.InputConsole;
 import com.akvamarinika.simulation.view.Renderer;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static com.akvamarinika.simulation.controller.SimulationStatus.*;
 
 public class Simulation {
-    private final List<Action> turnActions = new ArrayList<>();
+    private final List<Action> initActions;
+    private final List<Action> turnActions;
     private final Field field;
+    private final InputConsole inputConsole;
     private final Renderer renderer;
     private int moveCounter = 0;
-    private final InputConsole input;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.RUNNING;
-    private final EntitySpawn entitySpawn;
 
-    public Simulation(Field field, Renderer renderer, InputConsole input) {
-        this.field = field;
-        this.renderer = renderer;
-        this.input = input;
-        //TODO: подумать, что можно сделать с созданием этих объектов:
-        EntityFactory entityFactory = new EntityFactory();
-        entitySpawn = new EntitySpawn(field, entityFactory);
+    public Simulation(SimulationContext context) {
+        this.initActions = context.initActions();
+        this.turnActions = context.turnActions();
+        this.field = context.field();
+        this.inputConsole = context.inputConsole();
+        this.renderer = context.renderer();
     }
 
     public void start() {
