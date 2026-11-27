@@ -3,8 +3,8 @@ package com.akvamarinika.simulation.controller;
 import com.akvamarinika.simulation.factory.SimulationContext;
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.field.Field;
-import com.akvamarinika.simulation.view.InputConsole;
 import com.akvamarinika.simulation.view.Renderer;
+import com.akvamarinika.simulation.view.UserInput;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ public class Simulation {
     private final List<Action> initActions;
     private final List<Action> turnActions;
     private final Field field;
-    private final InputConsole inputConsole;
+    private final UserInput userInput;
     private final Renderer renderer;
     private int moveCounter = 0;
     private final Object monitor = new Object();
@@ -24,13 +24,12 @@ public class Simulation {
         this.initActions = context.initActions();
         this.turnActions = context.turnActions();
         this.field = context.field();
-        this.inputConsole = context.inputConsole();
+        this.userInput = context.userInput();
         this.renderer = context.renderer();
     }
 
     public void start() {
         populateField();
-        configureTurnActions();
 
         Thread thread = new Thread(new Runnable() {
             @Override
@@ -68,7 +67,7 @@ public class Simulation {
         thread.start();
 
         while (true) {
-            Command command = input.readSymbol();
+            Command command = this.readCommand();
             synchronized (monitor) {
                 if (command == Command.PAUSE) {
                     status = SimulationStatus.PAUSED;
@@ -98,15 +97,11 @@ public class Simulation {
         }
     }
 
-    private void populateField() {
-        List<Action> initActions = List.of(
-                new SpawnAction(entitySpawn, new SpawnTask(Herbivore.class, 1)),
-                new SpawnAction(entitySpawn, new SpawnTask(Grass.class, 5)),
-                new SpawnAction(entitySpawn, new SpawnTask(Rock.class, 8)),
-                new SpawnAction(entitySpawn, new SpawnTask(Tree.class, 8)),
-                new SpawnAction(entitySpawn, new SpawnTask(Predator.class, 1))
-        );
+    private Command readCommand() {
+        return userInput.readCommand();
+    }
 
+    private void populateField() {
         for (Action action : initActions) {
             action.execute();
         }

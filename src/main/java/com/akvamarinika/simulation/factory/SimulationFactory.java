@@ -6,6 +6,7 @@ import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.InputConsole;
 import com.akvamarinika.simulation.view.Renderer;
 import com.akvamarinika.simulation.view.RendererConsole;
+import com.akvamarinika.simulation.view.UserInput;
 
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class SimulationFactory {
 
     private SimulationContext createSimulationContext(){
         Field field = createField();
-        InputConsole inputConsole = new InputConsole();
+        UserInput userInput = new InputConsole();
         Renderer renderer = createRenderer();
         EntityFactory entityFactory = createEntityFactory();
         EntitySpawn entitySpawn = createEntitySpawn(field, entityFactory);
@@ -31,7 +32,7 @@ public class SimulationFactory {
 
         return SimulationContext.builder()
                 .field(field)
-                .inputConsole(inputConsole)
+                .inputConsole(userInput)
                 .renderer(renderer)
                 .initActions(initActions)
                 .turnActions(turnActions)

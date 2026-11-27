@@ -5,10 +5,10 @@ import com.akvamarinika.simulation.controller.Command;
 import java.util.Optional;
 import java.util.Scanner;
 
-public class InputConsole {
+public class InputConsole implements UserInput {
     private final Scanner scanner = new Scanner(System.in);
 
-    public Command readSymbol() {
+    public Command readCommand() {
         while (true) {
             String input = scanner.nextLine().trim();
             Optional<Command> optionalCommand = Command.fromSymbol(input);
