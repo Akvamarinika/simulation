@@ -10,13 +10,13 @@ import java.util.List;
 
 import static com.akvamarinika.simulation.controller.SimulationStatus.*;
 
-public class Simulation {
+public class Simulation implements SimulationController {
     private final List<Action> initActions;
     private final List<Action> turnActions;
     private final Field field;
     private final UserInput userInput;
     private final Renderer renderer;
-    private int moveCounter = 0;
+    private int turnCounter = 0;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.RUNNING;
 
@@ -46,8 +46,8 @@ public class Simulation {
                         }
 
                         switch (simulationStatus ) {
-                            case STEP_REQUESTED -> {nextTurn(); moveCounter++;}
-                            case RUNNING -> {nextTurn(); moveCounter++; Thread.sleep(1000);}
+                            case STEP_REQUESTED -> {nextTurn(); turnCounter++;}
+                            case RUNNING -> {nextTurn(); turnCounter++; Thread.sleep(1000);}
                             case STOPPED -> Thread.currentThread().interrupt();
                         }
 
@@ -73,27 +73,46 @@ public class Simulation {
                     status = SimulationStatus.PAUSED;
                 }
 
-                if (status == SimulationStatus.PAUSED && command == Command.PAUSE) {
-                    status = STEP_REQUESTED;
-                    monitor.notify();
-                }
+            command.execute(this);
 
-                if (command == Command.START) {
-                    status = SimulationStatus.RUNNING;
-                    monitor.notify();
-                }
-
-                if (command == Command.QUIT) {
-                    status = STOPPED;
-                    monitor.notify();
-                    break;
-                }
+            if (command == Command.QUIT) {
+                break;
             }
         }
         try {
             thread.join();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+        }
+    }
+
+    @Override
+    public void togglePause() {
+        synchronized (monitor) {
+            if (status == SimulationStatus.RUNNING) {
+                status = SimulationStatus.PAUSED;
+            } else if (status == SimulationStatus.PAUSED) {
+                status = SimulationStatus.RUNNING;
+                monitor.notifyAll();
+            }
+        }
+    }
+
+    @Override
+    public void requestStep() {
+        synchronized (monitor) {
+            if (status == SimulationStatus.PAUSED) {
+                status = SimulationStatus.STEP_REQUESTED;
+                monitor.notifyAll();
+            }
+        }
+    }
+
+    @Override
+    public void stop() {
+        synchronized (monitor) {
+            status = SimulationStatus.STOPPED;
+            monitor.notifyAll();
         }
     }
 
@@ -105,13 +124,15 @@ public class Simulation {
         for (Action action : initActions) {
             action.execute();
         }
+
+        renderer.render(field, turnCounter);
     }
 
-    public void nextTurn() {
-        renderer.render(field, moveCounter);
-
+    private void nextTurn() {
         for (Action action : turnActions) {
             action.execute();
         }
+
+        renderer.render(field, turnCounter);
     }
 }
