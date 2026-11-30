@@ -7,11 +7,17 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class EntityFactory {
+    private final static int HERBIVORE_SPEED = 1;
+    private final static int HERBIVORE_HEALTH = 100;
+    private final static int HERBIVORE_SATIETY = 100;
+    private final static int PREDATOR_SPEED = 2;
+    private final static int PREDATOR_HEALTH = 100;
+    private final static int PREDATOR_SATIETY = 100;
     private final Map<Class<? extends Entity>, Supplier<Entity>> suppliers = new HashMap<>();
 
     public EntityFactory() {
-        suppliers.put(Herbivore.class, () -> new Herbivore(1, 100));
-        suppliers.put(Predator.class, () -> new Predator(1, 100));
+        suppliers.put(Herbivore.class, () -> new Herbivore(HERBIVORE_SPEED, HERBIVORE_HEALTH, HERBIVORE_SATIETY));
+        suppliers.put(Predator.class, () -> new Predator(PREDATOR_SPEED, PREDATOR_HEALTH, PREDATOR_SATIETY));
         suppliers.put(Grass.class, Grass::new);
         suppliers.put(Rock.class, Rock::new);
         suppliers.put(Tree.class, Tree::new);

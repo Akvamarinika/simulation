@@ -4,18 +4,18 @@ public class Predator extends Creature {
     private static final int HERBIVORE_HP_RESTORE = 20;
     private static final int ATTACK_DAMAGE = 20;
 
-    public Predator(int speed, int health) {
-        super(speed, health);
+    public Predator(int speed, int health, int satiety) {
+        super(speed, health, satiety);
     }
 
     @Override
     public InteractionStatus tryInteractWith(Entity entity) {
-        if (entity instanceof Herbivore herbivore){
-            if (!herbivore.isDead()){
+        if (entity instanceof Herbivore herbivore) {
+            if (!herbivore.isDead()) {
                 herbivore.takeDamage(ATTACK_DAMAGE);
             }
 
-            if (herbivore.isDead()){
+            if (herbivore.isDead()) {
                 eat(herbivore);
                 return InteractionStatus.CAN_MOVE;
             } else {

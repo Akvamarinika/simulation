@@ -3,8 +3,8 @@ package com.akvamarinika.simulation.model.entity;
 public class Herbivore extends Creature {
     private static final int GRASS_HP_RESTORE = 20;
 
-    public Herbivore(int speed, int health) {
-        super(speed, health);
+    public Herbivore(int speed, int health, int satiety) {
+        super(speed, health, satiety);
     }
 
     @Override
