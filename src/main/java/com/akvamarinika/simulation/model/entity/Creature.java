@@ -14,24 +14,9 @@ public abstract class Creature extends Entity {
     private int currentStepCount;
 
     public Creature(int speed, int health, int satiety) {
-        if (speed <= 0 || speed > MAX_SPEED) {
-            throw new IllegalArgumentException(
-                    String.format("Speed = %d. The creature's speed must be between 1 and %d!", speed, MAX_SPEED));
-        }
-
-        if (health <= 0 || health > MAX_HEALTH) {
-            throw new IllegalArgumentException(
-                    String.format("Health = %d. Initial health must be between 1 and %d!", health, MAX_HEALTH));
-        }
-
-        if (satiety <= 0 || satiety > MAX_SATIETY) {
-            throw new IllegalArgumentException(
-                    String.format("Satiety = %d. Initial satiety must be between 1 and %d!", satiety, MAX_SATIETY));
-        }
-
-        this.speed = speed;
-        this.health = health;
-        this.satiety = satiety;
+        this.speed = requireInRange(speed, 1, MAX_SPEED, "Speed");
+        this.health = requireInRange(health, 0, MAX_HEALTH, "Health");
+        this.satiety = requireInRange(satiety, 0, MAX_SATIETY, "Satiety");
     }
 
     public void makeMove(Field field, Coordinate current, Coordinate destination) {
@@ -100,22 +85,11 @@ public abstract class Creature extends Entity {
 
     public abstract boolean canWalkOn(Entity entity);
 
-        this.speed = speed;
-    }
-
-    private void setHealth(int health) {
-        if (health > MAX_HEALTH) {
-            this.health = MAX_HEALTH;
-        } else {
-            this.health = Math.max(health, 0);
+    private static int requireInRange(int value, int minVal, int maxVal, String fieldName) {
+        if (value <= minVal || value > maxVal) {
+            throw new IllegalArgumentException(
+                    String.format("%s = %d. Must be between %d and %d!", fieldName, value, minVal, maxVal));
         }
-    }
-
-    private void setSatiety(int satiety){
-        if (satiety > MAX_SATIETY){
-            this.satiety = MAX_SATIETY;
-        } else {
-            this.satiety = Math.max(0, satiety);
-        }
+        return value;
     }
 }
