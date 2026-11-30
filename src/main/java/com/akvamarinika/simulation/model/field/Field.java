@@ -70,6 +70,17 @@ public class Field {
         return result;
     }
 
+    public <T extends Entity> int countEntitiesBy(Class<T> clazz){
+        Objects.requireNonNull(clazz, "Entity class must not be null");
+        int count = 0;
+        for (Entity entity : entities.values()){
+            if (clazz.isInstance(entity)){
+                count++;
+            }
+        }
+        return count;
+    }
+
     public boolean isCellAvailable(Coordinate coordinate){
         if (coordinate == null){
             return false;
@@ -99,14 +110,14 @@ public class Field {
     }
 
     public boolean isWithinBounds(Coordinate coordinate){
+        Objects.requireNonNull(coordinate, "Coordinate must not be null");
+
         boolean isXInBounds = coordinate.x() >= 0 && coordinate.x() < width;
         boolean isYInBounds = coordinate.y() >= 0 && coordinate.y() < height;
         return isXInBounds && isYInBounds;
     }
 
     private void validateBounds(Coordinate coordinate){
-        Objects.requireNonNull(coordinate, "Coordinate must not be null");
-
         if (!isWithinBounds(coordinate)){
             throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
         }
