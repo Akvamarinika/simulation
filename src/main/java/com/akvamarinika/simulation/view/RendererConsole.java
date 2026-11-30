@@ -16,7 +16,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class RendererConsole implements Renderer {
     private static final String GROUND = "🟫 ";
     private static final String RESET = "\u001B[0m\n";
-    private static final String CLEAR_SCREEN = "\u001B[2J\u001B[H";
+    private static final String CURSOR_HOME = "\u001B[H";
+    private static final String CLEAR_BELOW = "\u001B[J";
+    private static final String CLEAR_LINE_END = "\u001B[K";
     private static final String SAND_BACKGROUND = "\u001B[48;5;186m";
 
     private final Message message;
@@ -29,11 +31,19 @@ public class RendererConsole implements Renderer {
     }
 
     public void render(Field field, int moveCounter) {
-        displayField(field);
+        System.out.print(CLEAR_BELOW);
+        StringBuilder frame = new StringBuilder();
+        frame.append(CURSOR_HOME);
+        appendField(field, frame);
+
         if (showCreaturesInfo.get()) {
-            displayCreaturesInfo(field);
+            appendCreaturesInfo(field, frame);
         }
-        displayMoveCounter(moveCounter);
+
+        appendMoveCounter(moveCounter, frame);
+        frame.append(CLEAR_BELOW);
+        System.out.print(frame);
+        System.out.flush();
     }
 
     public void toggleCreaturesInfo() {
@@ -50,23 +60,20 @@ public class RendererConsole implements Renderer {
         System.out.printf(text);
     }
 
-    private void displayField(Field field) {
-        System.out.print(CLEAR_SCREEN);
+    private void appendField(Field field, StringBuilder frame) {
         int height = field.getHeight();
         int width = field.getWidth();
-        StringBuilder sb = new StringBuilder(field.size());
 
         for (int y = 0; y < height; y++) {
-            sb.append(SAND_BACKGROUND);
+            frame.append(SAND_BACKGROUND);
             for (int x = 0; x < width; x++) {
                 String sprite = getSprite(field, new Coordinate(x, y));
                 String normalizeSprite = normalizeSprite(sprite, x, width);
-                sb.append(normalizeSprite);
+                frame.append(normalizeSprite);
             }
-            sb.append(RESET);
+            frame.append(RESET);
         }
 
-        System.out.println(sb);
     }
 
     private String getSprite(Field field, Coordinate coordinate) {
@@ -84,9 +91,11 @@ public class RendererConsole implements Renderer {
         return sprite;
     }
 
-    private void displayMoveCounter(int counter) {
+    private void appendMoveCounter(int counter, StringBuilder frame) {
         String text = message.moveCounter(counter);
-        System.out.printf(text);
+        frame.append(text)
+                .append(CLEAR_LINE_END)
+                .append("\n");
     }
 
     private void initEmojiSprite() {
@@ -97,17 +106,20 @@ public class RendererConsole implements Renderer {
         sprites.put(Tree.class, "🏝️ ");
     }
 
-    private void displayCreaturesInfo(Field field) {
+    private void appendCreaturesInfo(Field field, StringBuilder frame) {
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
-        StringBuilder sb = new StringBuilder(message.creaturesStatusHeader());
+        frame.append(message.creaturesStatusHeader())
+                .append(CLEAR_LINE_END)
+                .append("\n");
 
         for (Creature creature : creatures) {
             Optional<Coordinate> optionalCoordinate = field.getCoordinate(creature);
             optionalCoordinate
-                    .ifPresent(coordinate -> sb.append(formatCreatureInfo(creature, coordinate)).append("\n"));
+                    .ifPresent(coordinate -> frame
+                            .append(formatCreatureInfo(creature, coordinate))
+                            .append(CLEAR_LINE_END)
+                            .append("\n"));
         }
-
-        System.out.println(sb);
     }
 
     private String formatCreatureInfo(Creature creature, Coordinate coordinate) {

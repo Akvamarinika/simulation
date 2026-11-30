@@ -12,8 +12,8 @@ public class RusMessage implements Message {
             """;
     private static final String WELCOME_HEADER = "Симуляция запущена! Сейчас на паузе.";
     private static final String UNKNOWN_COMMAND_HEADER = "Неизвестная команда.";
-    private static final String MOVE_COUNTER_TEMPLATE = "Текущий ход: %d%n";
-    private static final String CREATURES_HEADER = "--- Состояние существ --- \n";
+    private static final String MOVE_COUNTER_TEMPLATE = "Текущий ход: %d";
+    private static final String CREATURES_HEADER = "--- Состояние существ --- ";
     private static final String CREATURE_INFO_TEMPLATE = "%s %s %s HP: %d, Сытость: %d";
 
     @Override
