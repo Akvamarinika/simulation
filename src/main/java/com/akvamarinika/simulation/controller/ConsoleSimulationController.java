@@ -1,5 +1,6 @@
 package com.akvamarinika.simulation.controller;
 
+import com.akvamarinika.simulation.view.Renderer;
 import com.akvamarinika.simulation.view.UserInput;
 
 import static com.akvamarinika.simulation.controller.SimulationStatus.*;
@@ -8,12 +9,14 @@ public class ConsoleSimulationController implements SimulationController, Simula
     private static final long TURN_DELAY_MS = 1000;
     private final Simulation simulation;
     private final UserInput userInput;
+    private final Renderer renderer;
     private final Object monitor = new Object();
-    private SimulationStatus status = SimulationStatus.RUNNING;
+    private SimulationStatus status = SimulationStatus.PAUSED;
 
-    public ConsoleSimulationController(Simulation simulation, UserInput userInput) {
+    public ConsoleSimulationController(Simulation simulation, UserInput userInput, Renderer renderer) {
         this.simulation = simulation;
         this.userInput = userInput;
+        this.renderer = renderer;
     }
 
     @Override
@@ -21,6 +24,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
         simulation.init();
         Thread thread = new Thread(this::cycle);
         thread.start();
+        renderer.displayWelcomeMessage();
         processCommands();
         join(thread);
     }
@@ -102,10 +106,10 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            Command command = userInput.readCommand();
-            if (command != null) {
-                command.execute(this);
-            }
+            userInput.readCommand().ifPresentOrElse(
+                    command -> command.execute(this),
+                    renderer::displayUnknownCommand
+            );
         }
     }
 

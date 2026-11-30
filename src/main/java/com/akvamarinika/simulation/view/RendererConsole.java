@@ -17,9 +17,11 @@ public class RendererConsole implements Renderer {
     private static final String RESET = "\u001B[0m\n";
     private static final String SAND_BACKGROUND = "\u001B[48;5;186m";
 
+    private final Message message;
     private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
 
-    public RendererConsole() {
+    public RendererConsole(Message message) {
+        this.message = message;
         initEmojiSprite();
     }
 
@@ -29,7 +31,20 @@ public class RendererConsole implements Renderer {
         displayMoveCounter(moveCounter);
     }
 
+    public void displayWelcomeMessage() {
+        String text = message.welcomeMessage();
+        System.out.printf(text);
+    }
+
+    public void displayUnknownCommand() {
+        String text = message.unknownCommand();
+        System.out.printf(text);
+    }
+
     private void displayField(Field field) {
+        System.out.print("\u001B[2J");
+        System.out.print("\u001B[H");
+        System.out.flush();
         StringBuilder sb = new StringBuilder(field.size());
         for (int y = 0; y < field.getHeight(); y++) {
             for (int x = 0; x < field.getWidth(); x++) {
@@ -50,7 +65,8 @@ public class RendererConsole implements Renderer {
     }
 
     private void displayMoveCounter(int counter) {
-        System.out.printf("Текущий ход: %d%n", counter);
+        String text = message.moveCounter(counter);
+        System.out.printf(text);
     }
 
     private void initEmojiSprite() {
@@ -63,7 +79,8 @@ public class RendererConsole implements Renderer {
 
     private void displayCreaturesInfo(Field field) {
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
-        StringBuilder sb = new StringBuilder("--- Состояние существ ---\n");
+        StringBuilder sb = new StringBuilder(message.creaturesStatusHeader());
+
         for (Creature creature : creatures) {
             Optional<Coordinate> optionalCoordinate = field.getCoordinate(creature);
             optionalCoordinate
@@ -77,7 +94,7 @@ public class RendererConsole implements Renderer {
         int health = creature.getHealth();
         int satiety = creature.getSatiety();
         Class<? extends Creature> clazz = creature.getClass();
-        return String.format("%s %s %s HP: %d, Satiety: %d",
+        return message.creatureInfo(
                 sprites.get(clazz),
                 clazz.getSimpleName(),
                 coordinate,
