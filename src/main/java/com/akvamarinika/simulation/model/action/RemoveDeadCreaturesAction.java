@@ -7,10 +7,10 @@ import com.akvamarinika.simulation.model.field.Field;
 import java.util.List;
 import java.util.Optional;
 
-public class RemoveDeadCreaturesAction implements Action{
+public class RemoveDeadCreaturesAction implements Action {
     private final Field field;
 
-    public RemoveDeadCreaturesAction(Field field){
+    public RemoveDeadCreaturesAction(Field field) {
         this.field = field;
     }
 

@@ -5,6 +5,7 @@ import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
+import java.util.Objects;
 import java.util.Random;
 
 public class EntitySpawn {
@@ -23,6 +24,7 @@ public class EntitySpawn {
             throw new IllegalArgumentException("Spawn count cannot be negative: " + count);
         }
 
+        Objects.requireNonNull(clazz, "Entity class must not be null");
         int maxCapacity = Math.round(field.size() * LOAD_FACTOR);
         int availableCell = Math.max(0, maxCapacity - field.countEntities());
         int actualCount = Math.min(count, availableCell);

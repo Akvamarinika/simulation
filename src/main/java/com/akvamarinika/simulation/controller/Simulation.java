@@ -6,6 +6,7 @@ import com.akvamarinika.simulation.model.field.Field;
 import com.akvamarinika.simulation.view.Renderer;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Simulation {
     private final List<Action> initActions;
@@ -15,6 +16,7 @@ public class Simulation {
     private int turnCounter = 0;
 
     public Simulation(SimulationContext context) {
+        Objects.requireNonNull(context, "SimulationContext must not be null");
         this.initActions = context.initActions();
         this.turnActions = context.turnActions();
         this.field = context.field();
