@@ -15,6 +15,7 @@ import java.util.*;
 public class RendererConsole implements Renderer {
     private static final String GROUND = "🟫 ";
     private static final String RESET = "\u001B[0m\n";
+    private static final String CLEAR_SCREEN = "\u001B[2J\u001B[H";
     private static final String SAND_BACKGROUND = "\u001B[48;5;186m";
 
     private final Message message;
@@ -25,7 +26,7 @@ public class RendererConsole implements Renderer {
         initEmojiSprite();
     }
 
-    public void render(Field field, int moveCounter){
+    public void render(Field field, int moveCounter) {
         displayField(field);
         displayCreaturesInfo(field);
         displayMoveCounter(moveCounter);
@@ -42,26 +43,37 @@ public class RendererConsole implements Renderer {
     }
 
     private void displayField(Field field) {
-        System.out.print("\u001B[2J");
-        System.out.print("\u001B[H");
-        System.out.flush();
+        System.out.print(CLEAR_SCREEN);
+        int height = field.getHeight();
+        int width = field.getWidth();
         StringBuilder sb = new StringBuilder(field.size());
-        for (int y = 0; y < field.getHeight(); y++) {
-            for (int x = 0; x < field.getWidth(); x++) {
-                Coordinate coordinate = new Coordinate(x, y);
-                String sprite = field.getEntity(coordinate)
-                        .map(entity -> sprites.get(entity.getClass()))
-                        .orElse(GROUND);
-                if (x == field.getWidth() - 1) {
-                    sprite = sprite.trim();
-                }
-                sb.append(SAND_BACKGROUND);
-                sb.append(sprite);
+
+        for (int y = 0; y < height; y++) {
+            sb.append(SAND_BACKGROUND);
+            for (int x = 0; x < width; x++) {
+                String sprite = getSprite(field, new Coordinate(x, y));
+                String normalizeSprite = normalizeSprite(sprite, x, width);
+                sb.append(normalizeSprite);
             }
             sb.append(RESET);
         }
 
         System.out.println(sb);
+    }
+
+    private String getSprite(Field field, Coordinate coordinate) {
+        Optional<Entity> entity = field.getEntity(coordinate);
+        if (entity.isEmpty()) {
+            return GROUND;
+        }
+        return sprites.getOrDefault(entity.get().getClass(), GROUND);
+    }
+
+    private String normalizeSprite(String sprite, int x, int width) {
+        if (x == width - 1) {
+            sprite = sprite.trim();
+        }
+        return sprite;
     }
 
     private void displayMoveCounter(int counter) {
