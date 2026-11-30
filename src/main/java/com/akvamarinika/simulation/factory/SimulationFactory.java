@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.factory;
 
-import com.akvamarinika.simulation.controller.Simulation;
+import com.akvamarinika.simulation.model.Simulation;
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.creature.Herbivore;
 import com.akvamarinika.simulation.model.entity.creature.Predator;
@@ -12,14 +12,14 @@ import com.akvamarinika.simulation.model.field.Field;
 import java.util.List;
 
 public class SimulationFactory {
-    private static final int FIELD_HEIGHT = 10;
-    private static final int FIELD_WIDTH = 10;
+    private static final int FIELD_HEIGHT = 20;
+    private static final int FIELD_WIDTH = 20;
 
-    private static final int DEFAULT_COUNT_HERBIVORE = 1;
-    private static final int DEFAULT_COUNT_PREDATOR = 1;
-    private static final int DEFAULT_COUNT_GRASS = 5;
-    private static final int DEFAULT_COUNT_ROCK = 8;
-    private static final int DEFAULT_COUNT_TREE = 8;
+    private static final int DEFAULT_COUNT_HERBIVORE = 25;
+    private static final int DEFAULT_COUNT_PREDATOR = 5;
+    private static final int DEFAULT_COUNT_GRASS = 90;
+    private static final int DEFAULT_COUNT_ROCK = 25;
+    private static final int DEFAULT_COUNT_TREE = 25;
 
     public Simulation create() {
         SimulationContext context = createSimulationContext();

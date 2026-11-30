@@ -1,5 +1,6 @@
 package com.akvamarinika.simulation.controller;
 
+import com.akvamarinika.simulation.model.Simulation;
 import com.akvamarinika.simulation.model.dto.SimulationStateDto;
 import com.akvamarinika.simulation.view.Renderer;
 import com.akvamarinika.simulation.view.UserInput;

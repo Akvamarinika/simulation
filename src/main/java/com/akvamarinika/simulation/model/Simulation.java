@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.controller;
+package com.akvamarinika.simulation.model;
 
 import com.akvamarinika.simulation.factory.SimulationContext;
 import com.akvamarinika.simulation.model.action.*;

@@ -5,7 +5,7 @@ import com.akvamarinika.simulation.model.field.Field;
 
 public class RespawnGrassAction implements Action {
     private static final float GRASS_FACTOR = 0.25f;
-    private static final int MAX_GRASS_PER_TURN = 1;
+    private static final int MAX_GRASS_PER_TURN = 7;
     private final Field field;
     private final EntitySpawn entitySpawn;
 
