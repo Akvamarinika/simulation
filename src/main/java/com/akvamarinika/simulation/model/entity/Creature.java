@@ -24,14 +24,6 @@ public abstract class Creature extends Entity {
         field.set(destination, this);
     }
 
-    public void restoreHealth(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Health cannot be negative!");
-        }
-
-        this.health = Math.min(health + amount, MAX_HEALTH);
-    }
-
     public void decreaseSatiety(int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("Satiety cannot be negative!");
@@ -41,14 +33,6 @@ public abstract class Creature extends Entity {
         if (satiety == 0) {
             takeDamage(HUNGER_DAMAGE);
         }
-    }
-
-    public void takeDamage(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Damage cannot be negative!");
-        }
-
-        this.health = Math.max(0, this.health - amount);
     }
 
     public boolean isDead() {
@@ -84,6 +68,22 @@ public abstract class Creature extends Entity {
     public abstract Class<? extends Entity> getTargetClass();
 
     public abstract boolean canWalkOn(Entity entity);
+
+    protected void restoreHealth(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Health cannot be negative!");
+        }
+
+        this.health = Math.min(health + amount, MAX_HEALTH);
+    }
+
+    protected void takeDamage(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Damage cannot be negative!");
+        }
+
+        this.health = Math.max(0, this.health - amount);
+    }
 
     private static int requireInRange(int value, int minVal, int maxVal, String fieldName) {
         if (value <= minVal || value > maxVal) {
