@@ -48,7 +48,7 @@ public class EntitySpawn {
             int y = random.nextInt(field.getHeight());
             Coordinate coordinate = new Coordinate(x, y);
 
-            if (field.isValid(coordinate)) {
+            if (field.isCellAvailable(coordinate)) {
                 return coordinate;
             }
         }

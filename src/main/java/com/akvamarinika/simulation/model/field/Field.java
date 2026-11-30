@@ -15,24 +15,39 @@ public class Field {
     }
 
     public Optional<Entity> getEntity(Coordinate coordinate){
-        if (isWithinBounds(coordinate)){
-            Entity entity = entities.get(coordinate);
-            return Optional.ofNullable(entity);
-        }
-
-        throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
+        validateBounds(coordinate);
+        Entity entity = entities.get(coordinate);
+        return Optional.ofNullable(entity);
     }
 
-    public Optional<Coordinate> getCoordinate(Entity other){
+    public void set(Coordinate coordinate, Entity entity){
+        Objects.requireNonNull(entity, "Entity must not be null");
+        validateBounds(coordinate);
+        entities.put(coordinate, entity);
+
+    }
+
+    public void remove(Coordinate coordinate, Entity entity){
+        Objects.requireNonNull(entity, "Entity must not be null");
+        validateBounds(coordinate);
+        entities.remove(coordinate,entity);
+    }
+
+    public Optional<Coordinate> getCoordinate(Entity entity){
+        Objects.requireNonNull(entity, "Entity must not be null");
+
         for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
-            if (entry.getValue().equals(other)){
+            if (entry.getValue().equals(entity)){
                 return Optional.of(entry.getKey());
             }
         }
+
         return Optional.empty();
     }
 
     public <T extends Entity> List<T> getEntitiesBy(Class<T> clazz){
+        Objects.requireNonNull(clazz, "Entity class must not be null");
+
         List<T> result = new ArrayList<>();
         for (Entity entity : entities.values()){
             if (clazz.isInstance(entity)){
@@ -43,6 +58,8 @@ public class Field {
     }
 
     public <T extends Entity> List<Coordinate> getCoordinatesBy(Class<T> clazz){
+        Objects.requireNonNull(clazz, "Entity class must not be null");
+
         List<Coordinate> result = new ArrayList<>();
         for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
             Entity entity = entry.getValue();
@@ -53,20 +70,7 @@ public class Field {
         return result;
     }
 
-    public void set(Coordinate coordinate, Entity entity){
-        if (isWithinBounds(coordinate)){
-            entities.put(coordinate, entity);
-        }
-    }
-
-    public void remove(Coordinate coordinate, Entity entity){
-        if (isWithinBounds(coordinate)){
-            entities.remove(coordinate,entity);
-        }
-
-    }
-
-    public boolean isValid(Coordinate coordinate){
+    public boolean isCellAvailable(Coordinate coordinate){
         if (coordinate == null){
             return false;
         }
@@ -90,10 +94,6 @@ public class Field {
         return entities.size();
     }
 
-    public Map<Coordinate, Entity> getEntities() {
-        return Collections.unmodifiableMap(entities);
-    }
-
     public boolean isCellEmpty(Coordinate coordinate){
         return !entities.containsKey(coordinate);
     }
@@ -102,5 +102,13 @@ public class Field {
         boolean isXInBounds = coordinate.x() >= 0 && coordinate.x() < width;
         boolean isYInBounds = coordinate.y() >= 0 && coordinate.y() < height;
         return isXInBounds && isYInBounds;
+    }
+
+    private void validateBounds(Coordinate coordinate){
+        Objects.requireNonNull(coordinate, "Coordinate must not be null");
+
+        if (!isWithinBounds(coordinate)){
+            throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
+        }
     }
 }
