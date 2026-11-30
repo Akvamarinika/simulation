@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.model.pathfinding;
 
-import com.akvamarinika.simulation.model.entity.Creature;
+import com.akvamarinika.simulation.model.entity.creature.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;

@@ -1,6 +1,12 @@
 package com.akvamarinika.simulation.view;
 
 import com.akvamarinika.simulation.model.entity.*;
+import com.akvamarinika.simulation.model.entity.creature.Creature;
+import com.akvamarinika.simulation.model.entity.creature.Herbivore;
+import com.akvamarinika.simulation.model.entity.creature.Predator;
+import com.akvamarinika.simulation.model.entity.environment.Grass;
+import com.akvamarinika.simulation.model.entity.environment.Rock;
+import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 

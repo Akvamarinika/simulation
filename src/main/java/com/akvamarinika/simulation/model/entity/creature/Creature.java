@@ -1,5 +1,7 @@
-package com.akvamarinika.simulation.model.entity;
+package com.akvamarinika.simulation.model.entity.creature;
 
+import com.akvamarinika.simulation.model.entity.Entity;
+import com.akvamarinika.simulation.model.entity.InteractionStatus;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 

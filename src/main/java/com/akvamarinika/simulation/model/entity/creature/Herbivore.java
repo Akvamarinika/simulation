@@ -1,4 +1,8 @@
-package com.akvamarinika.simulation.model.entity;
+package com.akvamarinika.simulation.model.entity.creature;
+
+import com.akvamarinika.simulation.model.entity.Entity;
+import com.akvamarinika.simulation.model.entity.environment.Grass;
+import com.akvamarinika.simulation.model.entity.InteractionStatus;
 
 public class Herbivore extends Creature {
     private static final int GRASS_HP_RESTORE = 20;

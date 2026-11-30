@@ -1,10 +1,12 @@
 package com.akvamarinika.simulation.model.action;
 
-import com.akvamarinika.simulation.model.entity.Creature;
+import com.akvamarinika.simulation.model.entity.creature.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.entity.InteractionStatus;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.pathfinding.AstarPathFinder;
+import com.akvamarinika.simulation.model.pathfinding.PathFinder;
 
 import java.util.List;
 import java.util.Optional;

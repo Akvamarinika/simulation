@@ -1,4 +1,7 @@
-package com.akvamarinika.simulation.model.entity;
+package com.akvamarinika.simulation.model.entity.creature;
+
+import com.akvamarinika.simulation.model.entity.Entity;
+import com.akvamarinika.simulation.model.entity.InteractionStatus;
 
 public class Predator extends Creature {
     private static final int HERBIVORE_HP_RESTORE = 20;

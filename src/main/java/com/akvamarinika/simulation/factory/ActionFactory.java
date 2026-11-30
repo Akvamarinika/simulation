@@ -2,6 +2,11 @@ package com.akvamarinika.simulation.factory;
 
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.*;
+import com.akvamarinika.simulation.model.entity.creature.Herbivore;
+import com.akvamarinika.simulation.model.entity.creature.Predator;
+import com.akvamarinika.simulation.model.entity.environment.Grass;
+import com.akvamarinika.simulation.model.entity.environment.Rock;
+import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.List;

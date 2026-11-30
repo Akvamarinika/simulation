@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.model.action;
 
-import com.akvamarinika.simulation.model.entity.Grass;
+import com.akvamarinika.simulation.model.entity.environment.Grass;
 import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.List;
