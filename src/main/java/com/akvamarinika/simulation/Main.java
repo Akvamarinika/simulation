@@ -8,12 +8,17 @@ import com.akvamarinika.simulation.view.*;
 
 public class Main {
     public static void main(String[] args) {
-        UserInput input = new InputConsole();
-        Message message = new RusMessage();
-        Renderer renderer = new RendererConsole(message);
-        SimulationFactory simulationFactory = new SimulationFactory();
-        Simulation simulation = simulationFactory.create();
-        SimulationRunner simulationRunner = new ConsoleSimulationController(simulation, input, renderer);
-        simulationRunner.start();
+        try {
+            UserInput input = new InputConsole();
+            Message message = new RusMessage();
+            Renderer renderer = new RendererConsole(message);
+            SimulationFactory simulationFactory = new SimulationFactory();
+            Simulation simulation = simulationFactory.create();
+            SimulationRunner simulationRunner = new ConsoleSimulationController(simulation, input, renderer);
+            simulationRunner.start();
+        } catch (Exception e) {
+            System.err.println("Произошла критическая ошибка");
+            e.printStackTrace(System.err);
+        }
     }
 }
