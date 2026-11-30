@@ -62,6 +62,11 @@ public class ConsoleSimulationController implements SimulationController, Simula
         }
     }
 
+    @Override
+    public void toggleCreaturesInfo() {
+        renderer.toggleCreaturesInfo();
+    }
+
     private void cycle() {
         try {
             while (this.canNextTurn()) {

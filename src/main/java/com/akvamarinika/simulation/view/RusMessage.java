@@ -7,9 +7,10 @@ public class RusMessage implements Message {
             Доступные команды:
               [p] — пауза / продолжить
               [n] — шаг (на паузе)
+              [i] — показать / скрыть инфо о существах
               [q] — выход
             """;
-    private static final String WELCOME_HEADER = "Симуляция запущена!";
+    private static final String WELCOME_HEADER = "Симуляция запущена! Сейчас на паузе.";
     private static final String UNKNOWN_COMMAND_HEADER = "Неизвестная команда.";
     private static final String MOVE_COUNTER_TEMPLATE = "Текущий ход: %d%n";
     private static final String CREATURES_HEADER = "--- Состояние существ ---\n";

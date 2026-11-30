@@ -11,6 +11,7 @@ import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class RendererConsole implements Renderer {
     private static final String GROUND = "🟫 ";
@@ -20,6 +21,7 @@ public class RendererConsole implements Renderer {
 
     private final Message message;
     private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
+    private final AtomicBoolean showCreaturesInfo = new AtomicBoolean(true);
 
     public RendererConsole(Message message) {
         this.message = message;
@@ -28,8 +30,14 @@ public class RendererConsole implements Renderer {
 
     public void render(Field field, int moveCounter) {
         displayField(field);
-        displayCreaturesInfo(field);
+        if (showCreaturesInfo.get()) {
+            displayCreaturesInfo(field);
+        }
         displayMoveCounter(moveCounter);
+    }
+
+    public void toggleCreaturesInfo() {
+        showCreaturesInfo.set(!showCreaturesInfo.get());
     }
 
     public void displayWelcomeMessage() {

@@ -6,4 +6,5 @@ public interface Renderer {
     void render(Field field, int moveCounter);
     void displayWelcomeMessage();
     void displayUnknownCommand();
+    void toggleCreaturesInfo();
 }

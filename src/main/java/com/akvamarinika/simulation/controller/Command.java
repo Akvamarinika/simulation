@@ -6,7 +6,8 @@ import java.util.function.Consumer;
 public enum Command {
     PAUSE("p", SimulationController::togglePause),
     QUIT("q", SimulationController::stop),
-    NEXT("n", SimulationController::requestStep);
+    NEXT("n", SimulationController::requestStep),
+    INFO("i", SimulationController::toggleCreaturesInfo);
 
     private final String symbol;
     private final Consumer<SimulationController> action;
