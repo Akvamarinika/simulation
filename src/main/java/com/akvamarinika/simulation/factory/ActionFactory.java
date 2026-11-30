@@ -2,33 +2,30 @@ package com.akvamarinika.simulation.factory;
 
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.*;
-import com.akvamarinika.simulation.model.entity.creature.Herbivore;
-import com.akvamarinika.simulation.model.entity.creature.Predator;
-import com.akvamarinika.simulation.model.entity.environment.Grass;
-import com.akvamarinika.simulation.model.entity.environment.Rock;
-import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Field;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ActionFactory {
-    private static final int DEFAULT_COUNT_HERBIVORE = 1;
-    private static final int DEFAULT_COUNT_PREDATOR = 1;
-    private static final int DEFAULT_COUNT_GRASS = 5;
-    private static final int DEFAULT_COUNT_ROCK = 8;
-    private static final int DEFAULT_COUNT_TREE = 8;
 
-    public List<Action> createInitActions(EntitySpawn entitySpawn) {
-        return List.of(
-                createSpawnAction(entitySpawn, Herbivore.class, DEFAULT_COUNT_HERBIVORE),
-                createSpawnAction(entitySpawn, Predator.class, DEFAULT_COUNT_PREDATOR),
-                createSpawnAction(entitySpawn, Grass.class, DEFAULT_COUNT_GRASS),
-                createSpawnAction(entitySpawn, Rock.class, DEFAULT_COUNT_ROCK),
-                createSpawnAction(entitySpawn, Tree.class, DEFAULT_COUNT_TREE)
-        );
+    public List<Action> createInitActions(EntitySpawn entitySpawn, List<SpawnTask> spawnTasks) {
+        Objects.requireNonNull(entitySpawn, "EntitySpawn must not be null");
+        Objects.requireNonNull(spawnTasks, "Spawn tasks must not be null");
+
+        List<Action> actions = new ArrayList<>(spawnTasks.size());
+        for (SpawnTask task : spawnTasks) {
+            actions.add(new SpawnAction(entitySpawn, task));
+        }
+
+        return actions;
     }
 
     public List<Action> createTurnActions(Field field, EntitySpawn entitySpawn) {
+        Objects.requireNonNull(field, "Field must not be null");
+        Objects.requireNonNull(entitySpawn, "EntitySpawn must not be null");
+
         return List.of(
                 new ResetTurnAction(field),
                 new CreatureMovementAction(field),
@@ -36,9 +33,5 @@ public class ActionFactory {
                 new RespawnGrassAction(field, entitySpawn),
                 new HungerAction(field)
         );
-    }
-
-    private SpawnAction createSpawnAction(EntitySpawn entitySpawn, Class<? extends Entity> clazz, int count) {
-        return new SpawnAction(entitySpawn, new SpawnTask(clazz, count));
     }
 }

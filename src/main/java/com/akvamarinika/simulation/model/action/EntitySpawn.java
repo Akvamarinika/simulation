@@ -8,7 +8,7 @@ import com.akvamarinika.simulation.model.field.Field;
 import java.util.Random;
 
 public class EntitySpawn {
-    private final float LOAD_FACTOR = 0.75f;
+    public static final float LOAD_FACTOR = 0.75f;
     private final Random random = new Random();
     private final Field field;
     private final EntityFactory entityFactory;
@@ -18,28 +18,20 @@ public class EntitySpawn {
         this.entityFactory = entityFactory;
     }
 
-    public int spawn (Class<? extends Entity> clazz, int count) {
+    public void spawn (Class<? extends Entity> clazz, int count) {
         if (count < 0){
             throw new IllegalArgumentException("Spawn count cannot be negative: " + count);
         }
 
-        int maxCount = Math.round(field.size() * LOAD_FACTOR);
-        int availableCell = Math.max(0, maxCount - field.countEntities());
-        int missingCount = Math.min(count, availableCell);
-        if (missingCount < count) {
-            System.err.printf("Field is 75%% loaded. %s will not be created.%n", clazz.getSimpleName());
-            return 0; //TODO: подумать над обработкой
-        }
+        int maxCapacity = Math.round(field.size() * LOAD_FACTOR);
+        int availableCell = Math.max(0, maxCapacity - field.countEntities());
+        int actualCount = Math.min(count, availableCell);
 
-        int counter = 0;
-        while (counter != count) {
+        for (int i = 0; i < actualCount; i++) {
             Coordinate randomCoordinate = getRandom();
             Entity entity = entityFactory.create(clazz);
             field.set(randomCoordinate, entity);
-            counter++;
         }
-
-        return counter;
     }
 
     private Coordinate getRandom() {
