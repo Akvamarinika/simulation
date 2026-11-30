@@ -8,8 +8,6 @@ import com.akvamarinika.simulation.model.entity.environment.Grass;
 import com.akvamarinika.simulation.model.entity.environment.Rock;
 import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Field;
-import com.akvamarinika.simulation.view.Renderer;
-import com.akvamarinika.simulation.view.RendererConsole;
 
 import java.util.List;
 
@@ -33,7 +31,6 @@ public class SimulationFactory {
         List<SpawnTask> initialTasks = createSpawnTasks();
         validateCapacity(field, initialTasks);
 
-        Renderer renderer = createRenderer();
         EntityFactory entityFactory = createEntityFactory();
         EntitySpawn entitySpawn = createEntitySpawn(field, entityFactory);
 
@@ -43,7 +40,6 @@ public class SimulationFactory {
 
         return SimulationContext.builder()
                 .field(field)
-                .renderer(renderer)
                 .initActions(initActions)
                 .turnActions(turnActions)
                 .build();
@@ -87,9 +83,5 @@ public class SimulationFactory {
 
     private EntitySpawn createEntitySpawn(Field field, EntityFactory entityFactory) {
         return new EntitySpawn(field, entityFactory);
-    }
-
-    private Renderer createRenderer() {
-        return new RendererConsole();
     }
 }

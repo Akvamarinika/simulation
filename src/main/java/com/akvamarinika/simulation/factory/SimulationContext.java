@@ -2,13 +2,11 @@ package com.akvamarinika.simulation.factory;
 
 import com.akvamarinika.simulation.model.action.Action;
 import com.akvamarinika.simulation.model.field.Field;
-import com.akvamarinika.simulation.view.Renderer;
 
 import java.util.List;
 
 public record SimulationContext(
         Field field,
-        Renderer renderer,
         List<Action> initActions,
         List<Action> turnActions
 ) {
@@ -18,17 +16,11 @@ public record SimulationContext(
 
     public static class Builder {
        private Field field;
-       private Renderer renderer;
        private List<Action> initActions;
        private List<Action> turnActions;
 
         public Builder field(Field field) {
             this.field = field;
-            return this;
-        }
-
-        public Builder renderer(Renderer renderer) {
-            this.renderer = renderer;
             return this;
         }
 
@@ -43,7 +35,7 @@ public record SimulationContext(
         }
 
         public SimulationContext build(){
-            return new SimulationContext(field, renderer, initActions, turnActions);
+            return new SimulationContext(field, initActions, turnActions);
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.akvamarinika.simulation.controller;
 
+import com.akvamarinika.simulation.model.dto.SimulationStateDto;
 import com.akvamarinika.simulation.view.Renderer;
 import com.akvamarinika.simulation.view.UserInput;
 
@@ -22,6 +23,8 @@ public class ConsoleSimulationController implements SimulationController, Simula
     @Override
     public void start() {
         simulation.init();
+        SimulationStateDto dto = simulation.getSimulationStateDto();
+        renderer.render(dto.field(), dto.turnCounter());
         Thread thread = new Thread(this::cycle);
         thread.start();
         renderer.displayWelcomeMessage();
@@ -63,6 +66,9 @@ public class ConsoleSimulationController implements SimulationController, Simula
         try {
             while (this.canNextTurn()) {
                 simulation.nextTurn();
+                SimulationStateDto dto = simulation.getSimulationStateDto();
+                renderer.render(dto.field(), dto.turnCounter());
+
                 if (this.isRunning()) {
                     Thread.sleep(TURN_DELAY_MS);
                 }
@@ -106,10 +112,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            userInput.readCommand().ifPresentOrElse(
-                    command -> command.execute(this),
-                    renderer::displayUnknownCommand
-            );
+            userInput.readCommand().ifPresentOrElse(command -> command.execute(this), renderer::displayUnknownCommand);
         }
     }
 
