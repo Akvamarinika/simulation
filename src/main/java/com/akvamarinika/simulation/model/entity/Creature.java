@@ -15,8 +15,8 @@ public abstract class Creature extends Entity {
 
     public Creature(int speed, int health, int satiety) {
         this.speed = requireInRange(speed, 1, MAX_SPEED, "Speed");
-        this.health = requireInRange(health, 0, MAX_HEALTH, "Health");
-        this.satiety = requireInRange(satiety, 0, MAX_SATIETY, "Satiety");
+        this.health = requireInRange(health, 1, MAX_HEALTH, "Health");
+        this.satiety = requireInRange(satiety, 1, MAX_SATIETY, "Satiety");
     }
 
     public void makeMove(Field field, Coordinate current, Coordinate destination) {
@@ -59,6 +59,10 @@ public abstract class Creature extends Entity {
         return health;
     }
 
+    public int getSatiety() {
+        return satiety;
+    }
+
     public int getCurrentStepCount() {
         return currentStepCount;
     }
@@ -86,7 +90,7 @@ public abstract class Creature extends Entity {
     }
 
     private static int requireInRange(int value, int minVal, int maxVal, String fieldName) {
-        if (value <= minVal || value > maxVal) {
+        if (value < minVal || value > maxVal) {
             throw new IllegalArgumentException(
                     String.format("%s = %d. Must be between %d and %d!", fieldName, value, minVal, maxVal));
         }

@@ -69,11 +69,13 @@ public class RendererConsole implements Renderer {
 
     private String formatCreatureInfo(Creature creature, Coordinate coordinate) {
         int health = creature.getHealth();
+        int satiety = creature.getSatiety();
         Class<? extends Creature> clazz = creature.getClass();
-        return String.format("%s %s %s HP: %d",
+        return String.format("%s %s %s HP: %d, Satiety: %d",
                 sprites.get(clazz),
                 clazz.getSimpleName(),
                 coordinate,
-                health);
+                health,
+                satiety);
     }
 }
