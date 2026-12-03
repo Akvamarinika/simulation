@@ -3,6 +3,7 @@ package com.akvamarinika.simulation.factory;
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.pathfinding.PathFinder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,13 +23,13 @@ public class ActionFactory {
         return actions;
     }
 
-    public List<Action> createTurnActions(Field field, EntitySpawn entitySpawn) {
+    public List<Action> createTurnActions(Field field, EntitySpawn entitySpawn, PathFinder pathFinder) {
         Objects.requireNonNull(field, "Field must not be null");
         Objects.requireNonNull(entitySpawn, "EntitySpawn must not be null");
 
         return List.of(
                 new ResetTurnAction(field),
-                new CreatureMovementAction(field),
+                new CreatureMovementAction(field, pathFinder),
                 new RemoveDeadCreaturesAction(field),
                 new RespawnGrassAction(field, entitySpawn),
                 new HungerAction(field)

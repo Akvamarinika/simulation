@@ -8,6 +8,9 @@ import com.akvamarinika.simulation.model.entity.environment.Grass;
 import com.akvamarinika.simulation.model.entity.environment.Rock;
 import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.field.FieldUtils;
+import com.akvamarinika.simulation.model.pathfinding.AstarPathFinder;
+import com.akvamarinika.simulation.model.pathfinding.PathFinder;
 
 import java.util.List;
 
@@ -35,8 +38,9 @@ public class SimulationFactory {
         EntitySpawn entitySpawn = createEntitySpawn(field, entityFactory);
 
         ActionFactory actionFactory = createActionFactory();
+        PathFinder pathFinder = createPathFinder();
         List<Action> initActions = actionFactory.createInitActions(entitySpawn, initialTasks);
-        List<Action> turnActions = actionFactory.createTurnActions(field, entitySpawn);
+        List<Action> turnActions = actionFactory.createTurnActions(field, entitySpawn, pathFinder);
 
         return SimulationContext.builder()
                 .field(field)
@@ -61,7 +65,7 @@ public class SimulationFactory {
             totalEntities += task.count();
         }
 
-        int maxCapacity = Math.round(field.size() * EntitySpawn.LOAD_FACTOR);
+        int maxCapacity = Math.round(FieldUtils.calculateArea(field) * EntitySpawn.LOAD_FACTOR);
         if (totalEntities > maxCapacity) {
             throw new IllegalArgumentException(
                     String.format("Initial entities %d exceed field capacity limit %d", totalEntities, maxCapacity)
@@ -71,6 +75,10 @@ public class SimulationFactory {
 
     private ActionFactory createActionFactory() {
         return new ActionFactory();
+    }
+
+    private PathFinder createPathFinder() {
+        return new AstarPathFinder();
     }
 
     private Field createField() {

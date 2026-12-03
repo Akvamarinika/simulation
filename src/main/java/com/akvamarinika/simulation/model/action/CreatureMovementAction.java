@@ -5,7 +5,6 @@ import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.entity.InteractionStatus;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
-import com.akvamarinika.simulation.model.pathfinding.AstarPathFinder;
 import com.akvamarinika.simulation.model.pathfinding.PathFinder;
 
 import java.util.List;
@@ -13,10 +12,11 @@ import java.util.Optional;
 
 public class CreatureMovementAction implements Action {
     private final Field field;
-    private final PathFinder pathFinder = new AstarPathFinder();
+    private final PathFinder pathFinder;
 
-    public CreatureMovementAction(Field field) {
+    public CreatureMovementAction(Field field, PathFinder pathFinder) {
         this.field = field;
+        this.pathFinder = pathFinder;
     }
 
     @Override
