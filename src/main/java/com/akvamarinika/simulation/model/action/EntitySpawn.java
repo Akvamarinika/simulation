@@ -4,6 +4,7 @@ import com.akvamarinika.simulation.factory.EntityFactory;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.field.FieldUtils;
 
 import java.util.Objects;
 import java.util.Random;
@@ -25,7 +26,7 @@ public class EntitySpawn {
         }
 
         Objects.requireNonNull(clazz, "Entity class must not be null");
-        int maxCapacity = Math.round(field.size() * LOAD_FACTOR);
+        int maxCapacity = Math.round(FieldUtils.calculateArea(field) * LOAD_FACTOR);
         int availableCell = Math.max(0, maxCapacity - field.countEntities());
         int actualCount = Math.min(count, availableCell);
 

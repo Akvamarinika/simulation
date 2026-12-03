@@ -97,10 +97,6 @@ public class Field {
         return width;
     }
 
-    public int size(){
-        return width * height;
-    }
-
     public int countEntities(){
         return entities.size();
     }
