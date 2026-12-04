@@ -44,3 +44,6 @@ java -Dfile.encoding=UTF-8 -jar build/libs/simulation-1.0.jar
 ```
 
 Для корректного отображения эмодзи и ANSI-цветов рекомендуется использовать современный терминал.
+
+## Ревью проекта
+https://github.com/raketareview/simulation_review/blob/master/content/rev-sim182-dashaakvamarinika-Akvamarinika.md
