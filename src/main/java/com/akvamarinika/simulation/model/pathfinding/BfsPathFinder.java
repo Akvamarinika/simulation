@@ -10,7 +10,7 @@ import java.util.*;
 public class BfsPathFinder extends AbstractPathFinder implements PathFinder {
 
     @Override
-    public List<Coordinate> findPath(Field field, Coordinate startCoordinate, Creature creature) {
+    public List<Coordinate> find(Field field, Coordinate startCoordinate, Creature creature) {
         Class<? extends Entity> target = creature.getTargetClass();
         Queue<Coordinate> coordinates = new ArrayDeque<>();
         Set<Coordinate> visited = new HashSet<>();

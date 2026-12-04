@@ -30,7 +30,7 @@ public class CreatureMovementAction implements Action {
             }
 
             optionalCoordinate
-                    .map(coordinate -> pathFinder.findPath(field, coordinate, creature))
+                    .map(coordinate -> pathFinder.find(field, coordinate, creature))
                     .filter(path -> !path.isEmpty())
                     .ifPresent(path -> this.performStep(path, creature));
         }
@@ -53,7 +53,7 @@ public class CreatureMovementAction implements Action {
     private InteractionStatus interact(Coordinate destination, Creature creature) {
         Optional<Entity> entityOptional = field.getEntity(destination);
         return entityOptional
-                .map(creature::tryInteractWith)
+                .map(creature::interactWith)
                 .orElse(InteractionStatus.NONE);
     }
 }

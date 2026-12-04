@@ -11,7 +11,7 @@ public class AstarPathFinder extends AbstractPathFinder implements PathFinder {
     private static final int DEFAULT_MOVEMENT_COST = 1;
 
     @Override
-    public List<Coordinate> findPath(Field field, Coordinate startCoordinate, Creature creature) {
+    public List<Coordinate> find(Field field, Coordinate startCoordinate, Creature creature) {
         Class<? extends Entity> target = creature.getTargetClass();
         Queue<Node> nodes = new PriorityQueue<>(Comparator.comparingInt(Node::priority));
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();

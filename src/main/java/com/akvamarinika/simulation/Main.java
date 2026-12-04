@@ -11,7 +11,7 @@ public class Main {
         try {
             UserInput input = new InputConsole();
             Message message = new RusMessage();
-            Renderer renderer = new RendererConsole(message);
+            Renderer renderer = new ConsoleRenderer(message);
             SimulationFactory simulationFactory = new SimulationFactory();
             Simulation simulation = simulationFactory.create();
             SimulationRunner simulationRunner = new ConsoleSimulationController(simulation, input, renderer);

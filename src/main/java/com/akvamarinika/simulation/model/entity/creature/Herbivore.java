@@ -12,7 +12,7 @@ public class Herbivore extends Creature {
     }
 
     @Override
-    public InteractionStatus tryInteractWith(Entity entity) {
+    public InteractionStatus interactWith(Entity entity) {
         if (entity instanceof Grass grass) {
             eat(grass);
             return InteractionStatus.CAN_MOVE;

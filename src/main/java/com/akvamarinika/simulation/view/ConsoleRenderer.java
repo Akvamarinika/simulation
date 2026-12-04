@@ -13,7 +13,7 @@ import com.akvamarinika.simulation.model.field.Field;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class RendererConsole implements Renderer {
+public class ConsoleRenderer implements Renderer {
     private static final String GROUND = "🟫 ";
     private static final String RESET = "\u001B[0m\n";
     private static final String CURSOR_HOME = "\u001B[H";
@@ -25,7 +25,7 @@ public class RendererConsole implements Renderer {
     private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
     private final AtomicBoolean showCreaturesInfo = new AtomicBoolean(true);
 
-    public RendererConsole(Message message) {
+    public ConsoleRenderer(Message message) {
         this.message = message;
         initEmojiSprite();
     }

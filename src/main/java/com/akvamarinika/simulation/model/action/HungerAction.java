@@ -6,7 +6,7 @@ import com.akvamarinika.simulation.model.field.Field;
 import java.util.List;
 
 public class HungerAction implements Action {
-    private final int MIN_SATIETY_DECREASE = 2;
+    private static final int MIN_SATIETY_DECREASE = 2;
     private final Field field;
 
     public HungerAction(Field field) {

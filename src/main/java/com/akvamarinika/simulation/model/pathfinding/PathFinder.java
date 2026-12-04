@@ -8,5 +8,5 @@ import java.util.List;
 
 @FunctionalInterface
 public interface PathFinder {
-    List<Coordinate> findPath(Field field, Coordinate startCoordinate, Creature creature);
+    List<Coordinate> find(Field field, Coordinate startCoordinate, Creature creature);
 }

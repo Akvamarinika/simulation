@@ -69,7 +69,7 @@ public abstract class Creature extends Entity {
         return currentStepCount;
     }
 
-    public abstract InteractionStatus tryInteractWith(Entity entity);
+    public abstract InteractionStatus interactWith(Entity entity);
 
     public abstract Class<? extends Entity> getTargetClass();
 
@@ -91,10 +91,10 @@ public abstract class Creature extends Entity {
         this.health = Math.max(0, this.health - amount);
     }
 
-    private static int requireInRange(int value, int minVal, int maxVal, String fieldName) {
-        if (value < minVal || value > maxVal) {
+    private static int requireInRange(int value, int minValue, int maxValue, String fieldName) {
+        if (value < minValue || value > maxValue) {
             throw new IllegalArgumentException(
-                    String.format("%s = %d. Must be between %d and %d!", fieldName, value, minVal, maxVal));
+                    String.format("%s = %d. Must be between %d and %d!", fieldName, value, minValue, maxValue));
         }
         return value;
     }

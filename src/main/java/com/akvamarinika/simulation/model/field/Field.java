@@ -115,7 +115,7 @@ public class Field {
 
     private void validateBounds(Coordinate coordinate){
         if (!isWithinBounds(coordinate)){
-            throw new IllegalArgumentException(String.format("Coordinate is out of field bounds: %s", coordinate));
+            throw new IllegalArgumentException("Coordinate is out of field bounds: " + coordinate);
         }
     }
 }

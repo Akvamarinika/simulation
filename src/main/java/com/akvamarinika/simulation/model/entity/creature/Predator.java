@@ -12,7 +12,7 @@ public class Predator extends Creature {
     }
 
     @Override
-    public InteractionStatus tryInteractWith(Entity entity) {
+    public InteractionStatus interactWith(Entity entity) {
         if (entity instanceof Herbivore herbivore) {
             if (!herbivore.isDead()) {
                 herbivore.takeDamage(ATTACK_DAMAGE);
