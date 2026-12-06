@@ -27,10 +27,16 @@ public class Field {
 
     }
 
-    public void remove(Coordinate coordinate, Entity entity){
-        Objects.requireNonNull(entity, "Entity must not be null");
+    public void remove(Coordinate coordinate){
+        Objects.requireNonNull(coordinate, "Coordinate must not be null");
         validateBounds(coordinate);
-        entities.remove(coordinate,entity);
+        entities.remove(coordinate);
+    }
+
+    public void remove(Entity entity){
+        Objects.requireNonNull(entity, "Entity must not be null");
+        Optional<Coordinate> coordinateOptional = this.getCoordinate(entity);
+        coordinateOptional.ifPresent(entities::remove);
     }
 
     public Optional<Coordinate> getCoordinate(Entity entity){
@@ -45,48 +51,20 @@ public class Field {
         return Optional.empty();
     }
 
-    public <T extends Entity> List<T> getEntitiesBy(Class<T> clazz){
+    public List<Entity> getEntities() {
+        return new ArrayList<>(entities.values());
+    }
+
+    public <T extends Entity> List<T> getEntitiesBy(Class<T> clazz) {
         Objects.requireNonNull(clazz, "Entity class must not be null");
 
         List<T> result = new ArrayList<>();
-        for (Entity entity : entities.values()){
-            if (clazz.isInstance(entity)){
+        for (Entity entity : this.getEntities()) {
+            if (clazz.isInstance(entity)) {
                 result.add(clazz.cast(entity));
             }
         }
         return result;
-    }
-
-    public <T extends Entity> List<Coordinate> getCoordinatesBy(Class<T> clazz){
-        Objects.requireNonNull(clazz, "Entity class must not be null");
-
-        List<Coordinate> result = new ArrayList<>();
-        for (Map.Entry<Coordinate, Entity> entry : entities.entrySet()){
-            Entity entity = entry.getValue();
-            if (clazz.isInstance(entity)){
-                result.add(entry.getKey());
-            }
-        }
-        return result;
-    }
-
-    public <T extends Entity> int countEntitiesBy(Class<T> clazz){
-        Objects.requireNonNull(clazz, "Entity class must not be null");
-        int count = 0;
-        for (Entity entity : entities.values()){
-            if (clazz.isInstance(entity)){
-                count++;
-            }
-        }
-        return count;
-    }
-
-    public boolean isCellAvailable(Coordinate coordinate){
-        if (coordinate == null){
-            return false;
-        }
-
-        return isWithinBounds(coordinate) && isCellEmpty(coordinate);
     }
 
     public int getHeight() {
@@ -102,6 +80,7 @@ public class Field {
     }
 
     public boolean isCellEmpty(Coordinate coordinate){
+        Objects.requireNonNull(coordinate, "Coordinate must not be null");
         return !entities.containsKey(coordinate);
     }
 
