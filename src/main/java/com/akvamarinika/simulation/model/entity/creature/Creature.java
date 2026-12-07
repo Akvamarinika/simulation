@@ -9,7 +9,9 @@ public abstract class Creature extends Entity {
     private static final int MAX_HEALTH = 100;
     private static final int MAX_SPEED = 5;
     private static final int MAX_SATIETY = 100;
+    private static final int MIN_SATIETY_DECREASE = 2;
     private static final int HUNGER_DAMAGE = 5;
+    private final Class<? extends Entity> food;
     private final int speed;
     private int health;
     private int satiety;
@@ -24,6 +26,11 @@ public abstract class Creature extends Entity {
     public void makeMove(Field field, Coordinate current, Coordinate destination) {
         field.remove(current, this);
         field.set(destination, this);
+    }
+    public void applyHunger() {
+        int satietyDecrease = (currentStepCount == 0) ? MIN_SATIETY_DECREASE : currentStepCount * MIN_SATIETY_DECREASE;
+        this.decreaseSatiety(satietyDecrease);
+        currentStepCount = 0;
     }
 
     public void decreaseSatiety(int amount) {
@@ -41,7 +48,7 @@ public abstract class Creature extends Entity {
         return this.getHealth() == 0;
     }
 
-    public void setCurrentStepCount(int currentStepCount) {
+    private void setCurrentStepCount(int currentStepCount) {
         if (currentStepCount < 0) {
             throw new IllegalArgumentException("Step count cannot be negative: %d ".formatted(currentStepCount));
         }

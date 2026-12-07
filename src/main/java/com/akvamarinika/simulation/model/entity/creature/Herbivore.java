@@ -12,26 +12,14 @@ public class Herbivore extends Creature {
     }
 
     @Override
-    public InteractionStatus interactWith(Entity entity) {
+    protected void interactWith(Entity entity, Field field) {
         if (entity instanceof Grass grass) {
-            eat(grass);
-            return InteractionStatus.CAN_MOVE;
+            eat(grass, field);
         }
-
-        return InteractionStatus.NONE;
     }
 
-    @Override
-    public Class<? extends Entity> getTargetClass() {
-        return Grass.class;
-    }
-
-    @Override
-    public boolean canWalkOn(Entity entity) {
-        return entity instanceof Grass;
-    }
-
-    private void eat(Grass grass) {
+    private void eat(Grass grass, Field field) {
+        field.remove(grass);
         this.restoreHealth(GRASS_HP_RESTORE);
     }
 }
