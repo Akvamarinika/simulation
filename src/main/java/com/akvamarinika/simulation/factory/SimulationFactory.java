@@ -34,13 +34,13 @@ public class SimulationFactory {
         List<SpawnTask> initialTasks = createSpawnTasks();
         validateCapacity(field, initialTasks);
 
-        EntityFactory entityFactory = createEntityFactory();
+        PathFinder pathFinder = createPathFinder();
+        EntityFactory entityFactory = createEntityFactory(pathFinder);
         EntitySpawn entitySpawn = createEntitySpawn(field, entityFactory);
 
         ActionFactory actionFactory = createActionFactory();
-        PathFinder pathFinder = createPathFinder();
         List<Action> initActions = actionFactory.createInitActions(entitySpawn, initialTasks);
-        List<Action> turnActions = actionFactory.createTurnActions(field, entitySpawn, pathFinder);
+        List<Action> turnActions = actionFactory.createTurnActions(field, entitySpawn);
 
         return SimulationContext.builder()
                 .field(field)
@@ -85,8 +85,8 @@ public class SimulationFactory {
         return new Field(FIELD_HEIGHT, FIELD_WIDTH);
     }
 
-    private EntityFactory createEntityFactory() {
-        return new EntityFactory();
+    private EntityFactory createEntityFactory(PathFinder pathFinder) {
+        return new EntityFactory(pathFinder);
     }
 
     private EntitySpawn createEntitySpawn(Field field, EntityFactory entityFactory) {

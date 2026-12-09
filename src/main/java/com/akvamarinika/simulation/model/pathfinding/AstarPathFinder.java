@@ -1,9 +1,10 @@
 package com.akvamarinika.simulation.model.pathfinding;
 
-import com.akvamarinika.simulation.model.entity.creature.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.field.FieldUtils;
+import com.akvamarinika.simulation.model.rule.MovementRule;
 
 import java.util.*;
 
@@ -11,12 +12,11 @@ public class AstarPathFinder extends AbstractPathFinder implements PathFinder {
     private static final int DEFAULT_MOVEMENT_COST = 1;
 
     @Override
-    public List<Coordinate> find(Field field, Coordinate startCoordinate, Creature creature) {
-        Class<? extends Entity> target = creature.getTargetClass();
+    public List<Coordinate> find(Field field, Coordinate startCoordinate, Class<? extends Entity> target, MovementRule movementRule) {
         Queue<Node> nodes = new PriorityQueue<>(Comparator.comparingInt(Node::priority));
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();
         Map<Coordinate, Integer> costs = new HashMap<>();
-        List<Coordinate> targets = field.getCoordinatesBy(target);
+        List<Coordinate> targets = FieldUtils.getCoordinatesBy(target, field);
 
         if (targets.isEmpty()) {
             return List.of();
@@ -37,7 +37,7 @@ public class AstarPathFinder extends AbstractPathFinder implements PathFinder {
                 return restorePath(cameFrom, currentCoordinate);
             }
 
-            List<Coordinate> coordinates = getNeighbors(field, currentCoordinate, creature);
+            List<Coordinate> coordinates = getNeighbors(field, currentCoordinate, target, movementRule);
             for (Coordinate neighbor : coordinates) {
                 int movementCost = getMovementCost();
                 int newCost = currentNode.cost() + movementCost;

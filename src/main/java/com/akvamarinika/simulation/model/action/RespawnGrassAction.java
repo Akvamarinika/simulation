@@ -24,7 +24,7 @@ public class RespawnGrassAction implements Action {
     }
 
     private int calculateGrassToSpawn() {
-        int currentCount = field.countEntitiesBy(Grass.class);
+        int currentCount = FieldUtils.countEntitiesBy(Grass.class, field);
         int maxCount = Math.round(FieldUtils.calculateArea(field) * GRASS_FACTOR);
         int missingCount = Math.max(0, maxCount - currentCount);
         return Math.min(missingCount, MAX_GRASS_PER_TURN);

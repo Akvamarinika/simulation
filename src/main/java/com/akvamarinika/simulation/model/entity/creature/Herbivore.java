@@ -2,13 +2,14 @@ package com.akvamarinika.simulation.model.entity.creature;
 
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.entity.environment.Grass;
-import com.akvamarinika.simulation.model.entity.InteractionStatus;
+import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.rule.MovementStrategy;
 
 public class Herbivore extends Creature {
     private static final int GRASS_HP_RESTORE = 20;
 
-    public Herbivore(int speed, int health, int satiety) {
-        super(speed, health, satiety);
+    public Herbivore(Class<? extends Entity> food, int speed, int health, int satiety, MovementStrategy movementStrategy) {
+        super(food, speed, health, satiety, movementStrategy);
     }
 
     @Override

@@ -1,17 +1,16 @@
 package com.akvamarinika.simulation.model.pathfinding;
 
-import com.akvamarinika.simulation.model.entity.creature.Creature;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.rule.MovementRule;
 
 import java.util.*;
 
 public class BfsPathFinder extends AbstractPathFinder implements PathFinder {
 
     @Override
-    public List<Coordinate> find(Field field, Coordinate startCoordinate, Creature creature) {
-        Class<? extends Entity> target = creature.getTargetClass();
+    public List<Coordinate> find(Field field, Coordinate startCoordinate, Class<? extends Entity> target, MovementRule movementRule) {
         Queue<Coordinate> coordinates = new ArrayDeque<>();
         Set<Coordinate> visited = new HashSet<>();
         Map<Coordinate, Coordinate> cameFrom = new HashMap<>();
@@ -28,7 +27,7 @@ public class BfsPathFinder extends AbstractPathFinder implements PathFinder {
                 return restorePath(cameFrom, current);
             }
 
-            List<Coordinate> neighbors = getNeighbors(field, current, creature);
+            List<Coordinate> neighbors = getNeighbors(field, current, target, movementRule);
             for (Coordinate neighbor : neighbors) {
                 if (!visited.contains(neighbor)) {
                     coordinates.add(neighbor);

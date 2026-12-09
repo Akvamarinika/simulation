@@ -1,9 +1,14 @@
 package com.akvamarinika.simulation.model.entity.creature;
 
 import com.akvamarinika.simulation.model.entity.Entity;
-import com.akvamarinika.simulation.model.entity.InteractionStatus;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.model.pathfinding.PathFinder;
+import com.akvamarinika.simulation.model.rule.MovementRule;
+import com.akvamarinika.simulation.model.rule.MovementStrategy;
+
+import java.util.List;
+import java.util.Optional;
 
 public abstract class Creature extends Entity {
     private static final int MAX_HEALTH = 100;
@@ -16,21 +21,49 @@ public abstract class Creature extends Entity {
     private int health;
     private int satiety;
     private int currentStepCount;
+    private final MovementStrategy movementStrategy;
 
-    public Creature(int speed, int health, int satiety) {
+    public Creature(Class<? extends Entity> food, int speed, int health, int satiety, MovementStrategy movementStrategy) {
+        this.food = food;
         this.speed = requireInRange(speed, 1, MAX_SPEED, "Speed");
         this.health = requireInRange(health, 1, MAX_HEALTH, "Health");
         this.satiety = requireInRange(satiety, 1, MAX_SATIETY, "Satiety");
+        this.movementStrategy = movementStrategy;
     }
 
-    public void makeMove(Field field, Coordinate current, Coordinate destination) {
-        field.remove(current, this);
-        field.set(destination, this);
+    public void makeMove(Field field) {
+        PathFinder pathFinder = movementStrategy.pathFinder();
+        MovementRule movementRule = movementStrategy.movementRule();
+        Optional<Coordinate> optionalCoordinate = field.getCoordinate(this);
+        optionalCoordinate
+                .map(coordinate -> pathFinder.find(field, coordinate, food, movementRule))
+                .filter(path -> !path.isEmpty())
+                .ifPresent(coordinates -> performStep(coordinates, field));
     }
+
     public void applyHunger() {
         int satietyDecrease = (currentStepCount == 0) ? MIN_SATIETY_DECREASE : currentStepCount * MIN_SATIETY_DECREASE;
         this.decreaseSatiety(satietyDecrease);
         currentStepCount = 0;
+    }
+
+    // индекс координаты в path совпадает с количеством шагов от начальной координаты
+    private void performStep(List<Coordinate> path, Field field) {
+        int stepsToMove = Math.min(speed, path.size() - 1);
+        Coordinate destination = path.get(stepsToMove);
+
+        interact(destination, field);
+
+        if (field.isCellEmpty(destination)){
+            field.remove(this);
+            field.set(destination, this);
+            this.setCurrentStepCount(stepsToMove);
+        }
+    }
+
+    private void interact(Coordinate destination, Field field) {
+        field.getEntity(destination)
+                .ifPresent(entity -> interactWith(entity, field));
     }
 
     public void decreaseSatiety(int amount) {
@@ -56,14 +89,6 @@ public abstract class Creature extends Entity {
         this.currentStepCount = currentStepCount;
     }
 
-    public void resetCurrentStepCount() {
-        this.currentStepCount = 0;
-    }
-
-    public int getSpeed() {
-        return speed;
-    }
-
     public int getHealth() {
         return health;
     }
@@ -72,15 +97,7 @@ public abstract class Creature extends Entity {
         return satiety;
     }
 
-    public int getCurrentStepCount() {
-        return currentStepCount;
-    }
-
-    public abstract InteractionStatus interactWith(Entity entity);
-
-    public abstract Class<? extends Entity> getTargetClass();
-
-    public abstract boolean canWalkOn(Entity entity);
+    protected abstract void interactWith(Entity entity, Field field);
 
     protected void restoreHealth(int amount) {
         if (amount < 0) {
