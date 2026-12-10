@@ -25,10 +25,10 @@ public class ConsoleSimulationController implements SimulationController, Simula
     public void start() {
         simulation.init();
         SimulationStateDto dto = simulation.getSimulationStateDto();
-        renderer.render(dto.field(), dto.turnCounter());
+        renderer.renderField(dto.field(), dto.turnCounter());
         Thread thread = new Thread(this::cycle);
         thread.start();
-        renderer.displayWelcomeMessage();
+        renderer.renderWelcomeMessage();
         processCommands();
         join(thread);
     }
@@ -73,7 +73,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
             while (this.canNextTurn()) {
                 simulation.nextTurn();
                 SimulationStateDto dto = simulation.getSimulationStateDto();
-                renderer.render(dto.field(), dto.turnCounter());
+                renderer.renderField(dto.field(), dto.turnCounter());
 
                 if (this.isRunning()) {
                     Thread.sleep(TURN_DELAY_MS);
@@ -118,7 +118,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            userInput.readCommand().ifPresentOrElse(command -> command.execute(this), renderer::displayUnknownCommand);
+            userInput.readCommand().ifPresentOrElse(command -> command.execute(this), renderer::renderUnknownCommand);
         }
     }
 

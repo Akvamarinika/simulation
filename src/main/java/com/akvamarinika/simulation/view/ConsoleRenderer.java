@@ -30,7 +30,7 @@ public class ConsoleRenderer implements Renderer {
         initEmojiSprite();
     }
 
-    public void render(Field field, int moveCounter) {
+    public void renderField(Field field, int moveCounter) {
         System.out.print(CLEAR_BELOW);
         StringBuilder frame = new StringBuilder();
         frame.append(CURSOR_HOME);
@@ -50,12 +50,12 @@ public class ConsoleRenderer implements Renderer {
         showCreaturesInfo.set(!showCreaturesInfo.get());
     }
 
-    public void displayWelcomeMessage() {
+    public void renderWelcomeMessage() {
         String text = message.welcomeMessage();
         System.out.printf(text);
     }
 
-    public void displayUnknownCommand() {
+    public void renderUnknownCommand() {
         String text = message.unknownCommand();
         System.out.printf(text);
     }
