@@ -3,7 +3,7 @@ package com.akvamarinika.simulation;
 import com.akvamarinika.simulation.controller.ConsoleSimulationController;
 import com.akvamarinika.simulation.model.Simulation;
 import com.akvamarinika.simulation.controller.SimulationRunner;
-import com.akvamarinika.simulation.factory.SimulationFactory;
+import com.akvamarinika.simulation.model.factory.SimulationFactory;
 import com.akvamarinika.simulation.view.*;
 
 public class Main {

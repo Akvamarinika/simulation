@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.factory;
+package com.akvamarinika.simulation.model.factory;
 
 import com.akvamarinika.simulation.model.action.*;
 

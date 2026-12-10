@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.model.action;
 
-import com.akvamarinika.simulation.factory.EntityFactory;
+import com.akvamarinika.simulation.model.factory.EntityFactory;
 import com.akvamarinika.simulation.model.entity.Entity;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;

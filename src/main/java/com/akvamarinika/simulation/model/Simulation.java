@@ -1,6 +1,6 @@
 package com.akvamarinika.simulation.model;
 
-import com.akvamarinika.simulation.factory.SimulationContext;
+import com.akvamarinika.simulation.model.factory.SimulationContext;
 import com.akvamarinika.simulation.model.action.*;
 import com.akvamarinika.simulation.model.dto.SimulationStateDto;
 import com.akvamarinika.simulation.model.field.Field;
