@@ -8,14 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 public class CreatureMovementAction implements Action {
-    private final Field field;
-
-    public CreatureMovementAction(Field field) {
-        this.field = field;
-    }
 
     @Override
-    public void execute() {
+    public void execute(Field field) {
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
 
         for (Creature creature : creatures) {

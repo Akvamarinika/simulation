@@ -1,8 +1,6 @@
 package com.akvamarinika.simulation.factory;
 
 import com.akvamarinika.simulation.model.action.*;
-import com.akvamarinika.simulation.model.entity.*;
-import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,15 +20,14 @@ public class ActionFactory {
         return actions;
     }
 
-    public List<Action> createTurnActions(Field field, EntitySpawn entitySpawn) {
-        Objects.requireNonNull(field, "Field must not be null");
+    public List<Action> createTurnActions(EntitySpawn entitySpawn) {
         Objects.requireNonNull(entitySpawn, "EntitySpawn must not be null");
 
         return List.of(
-                new CreatureMovementAction(field),
-                new RemoveDeadCreaturesAction(field),
-                new RespawnGrassAction(field, entitySpawn),
-                new HungerAction(field)
+                new CreatureMovementAction(),
+                new RemoveDeadCreaturesAction(),
+                new RespawnGrassAction(entitySpawn),
+                new HungerAction()
         );
     }
 }

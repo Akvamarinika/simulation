@@ -12,15 +12,13 @@ import java.util.Random;
 public class EntitySpawn {
     public static final float LOAD_FACTOR = 0.75f;
     private final Random random = new Random();
-    private final Field field;
     private final EntityFactory entityFactory;
 
-    public EntitySpawn(Field field, EntityFactory entityFactory) {
-        this.field = field;
+    public EntitySpawn(EntityFactory entityFactory) {
         this.entityFactory = entityFactory;
     }
 
-    public void spawn (Class<? extends Entity> clazz, int count) {
+    public void spawn (Field field, Class<? extends Entity> clazz, int count) {
         if (count < 0){
             throw new IllegalArgumentException("Spawn count cannot be negative: " + count);
         }
@@ -31,13 +29,13 @@ public class EntitySpawn {
         int actualCount = Math.min(count, availableCell);
 
         for (int i = 0; i < actualCount; i++) {
-            Coordinate randomCoordinate = getRandom();
+            Coordinate randomCoordinate = getRandom(field);
             Entity entity = entityFactory.create(clazz);
             field.set(randomCoordinate, entity);
         }
     }
 
-    private Coordinate getRandom() {
+    private Coordinate getRandom(Field field) {
         while (true) {
             int x = random.nextInt(field.getWidth());
             int y = random.nextInt(field.getHeight());

@@ -7,23 +7,21 @@ import com.akvamarinika.simulation.model.field.FieldUtils;
 public class RespawnGrassAction implements Action {
     private static final float GRASS_FACTOR = 0.25f;
     private static final int MAX_GRASS_PER_TURN = 7;
-    private final Field field;
     private final EntitySpawn entitySpawn;
 
-    public RespawnGrassAction(Field field, EntitySpawn entitySpawn) {
+    public RespawnGrassAction(EntitySpawn entitySpawn) {
         this.entitySpawn = entitySpawn;
-        this.field = field;
     }
 
     @Override
-    public void execute() {
-        int respawnCount = calculateGrassToSpawn();
+    public void execute(Field field) {
+        int respawnCount = calculateGrassToSpawn(field);
         if (respawnCount > 0) {
-            entitySpawn.spawn(Grass.class, respawnCount);
+            entitySpawn.spawn(field, Grass.class, respawnCount);
         }
     }
 
-    private int calculateGrassToSpawn() {
+    private int calculateGrassToSpawn(Field field) {
         int currentCount = FieldUtils.countEntitiesBy(Grass.class, field);
         int maxCount = Math.round(FieldUtils.calculateArea(field) * GRASS_FACTOR);
         int missingCount = Math.max(0, maxCount - currentCount);

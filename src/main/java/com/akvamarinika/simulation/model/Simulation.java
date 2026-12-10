@@ -36,7 +36,7 @@ public class Simulation {
 
     private void execute(List<Action> actions) {
         for (Action action : actions) {
-            action.execute();
+            action.execute(field);
         }
     }
 }

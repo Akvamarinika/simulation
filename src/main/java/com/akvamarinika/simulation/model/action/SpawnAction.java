@@ -1,5 +1,7 @@
 package com.akvamarinika.simulation.model.action;
 
+import com.akvamarinika.simulation.model.field.Field;
+
 public class SpawnAction implements Action {
     private final EntitySpawn entitySpawn;
     private final SpawnTask spawnTask;
@@ -10,7 +12,7 @@ public class SpawnAction implements Action {
     }
 
     @Override
-    public void execute() {
-        entitySpawn.spawn(spawnTask.entityClass(), spawnTask.count());
+    public void execute(Field field) {
+        entitySpawn.spawn(field, spawnTask.entityClass(), spawnTask.count());
     }
 }
