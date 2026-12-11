@@ -11,7 +11,6 @@ import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
 
 import java.util.*;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ConsoleRenderer implements Renderer {
     private static final String GROUND = "🟫 ";
@@ -23,7 +22,6 @@ public class ConsoleRenderer implements Renderer {
 
     private final Message message;
     private final Map<Class<? extends Entity>, String> sprites = new HashMap<>();
-    private final AtomicBoolean showCreaturesInfo = new AtomicBoolean(true);
 
     public ConsoleRenderer(Message message) {
         this.message = message;
@@ -36,9 +34,7 @@ public class ConsoleRenderer implements Renderer {
         frame.append(CURSOR_HOME);
         appendField(field, frame);
 
-        if (showCreaturesInfo.get()) {
-            appendCreaturesInfo(field, frame);
-        }
+        //renderCreaturesInfo(isShowCreaturesInfo, field, frame);
 
         appendMoveCounter(moveCounter, frame);
         frame.append(CLEAR_BELOW);
@@ -46,8 +42,11 @@ public class ConsoleRenderer implements Renderer {
         System.out.flush();
     }
 
-    public void toggleCreaturesInfo() {
-        showCreaturesInfo.set(!showCreaturesInfo.get());
+   public void renderCreaturesInfo(boolean isShowCreaturesInfo, Field field) {
+        if (isShowCreaturesInfo) {
+            StringBuilder frame = appendCreaturesInfo(field);
+            System.out.println(frame);
+        }
     }
 
     public void renderWelcomeMessage() {
@@ -106,7 +105,8 @@ public class ConsoleRenderer implements Renderer {
         sprites.put(Tree.class, "🏝️ ");
     }
 
-    private void appendCreaturesInfo(Field field, StringBuilder frame) {
+    private StringBuilder appendCreaturesInfo(Field field) {
+        StringBuilder frame = new StringBuilder();
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
         frame.append(message.creaturesStatusHeader())
                 .append(CLEAR_LINE_END)
@@ -120,6 +120,8 @@ public class ConsoleRenderer implements Renderer {
                             .append(CLEAR_LINE_END)
                             .append("\n"));
         }
+
+        return frame;
     }
 
     private String formatCreatureInfo(Creature creature, Coordinate coordinate) {

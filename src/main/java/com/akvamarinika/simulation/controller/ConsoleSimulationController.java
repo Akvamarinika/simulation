@@ -14,6 +14,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
     private final Renderer renderer;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.PAUSED;
+    private boolean isShowCreaturesInfo = true;
 
     public ConsoleSimulationController(Simulation simulation, UserInput userInput, Renderer renderer) {
         this.simulation = simulation;
@@ -65,7 +66,11 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     @Override
     public void toggleCreaturesInfo() {
-        renderer.toggleCreaturesInfo();
+        synchronized (monitor) {
+            isShowCreaturesInfo = !isShowCreaturesInfo;
+            monitor.notifyAll();
+        }
+
     }
 
     private void cycle() {
@@ -74,7 +79,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
                 simulation.nextTurn();
                 SimulationStateDto dto = simulation.getSimulationStateDto();
                 renderer.renderField(dto.field(), dto.turnCounter());
-
+                renderer.renderCreaturesInfo(isShowCreaturesInfo, dto.field());
                 if (this.isRunning()) {
                     Thread.sleep(TURN_DELAY_MS);
                 }
