@@ -28,32 +28,42 @@ public class ConsoleRenderer implements Renderer {
         initEmojiSprite();
     }
 
-    public void renderField(Field field, int moveCounter) {
+    @Override
+    public void renderField(Field field) {
         System.out.print(CLEAR_BELOW);
         StringBuilder frame = new StringBuilder();
         frame.append(CURSOR_HOME);
         appendField(field, frame);
-
-        //renderCreaturesInfo(isShowCreaturesInfo, field, frame);
-
-        appendMoveCounter(moveCounter, frame);
         frame.append(CLEAR_BELOW);
         System.out.print(frame);
         System.out.flush();
     }
 
+    @Override
+    public void renderMoveCounter(int moveCounter){
+        StringBuilder frame = new StringBuilder();
+        appendMoveCounter(moveCounter, frame);
+        System.out.printf(frame.toString());
+        System.out.flush();
+    }
+
+   @Override
    public void renderCreaturesInfo(boolean isShowCreaturesInfo, Field field) {
         if (isShowCreaturesInfo) {
-            StringBuilder frame = appendCreaturesInfo(field);
-            System.out.println(frame);
+            StringBuilder frame = new StringBuilder();
+            appendCreaturesInfo(field, frame);
+            System.out.printf(frame.toString());
+            System.out.flush();
         }
     }
 
+    @Override
     public void renderWelcomeMessage() {
         String text = message.welcomeMessage();
         System.out.printf(text);
     }
 
+    @Override
     public void renderUnknownCommand() {
         String text = message.unknownCommand();
         System.out.printf(text);
@@ -105,8 +115,7 @@ public class ConsoleRenderer implements Renderer {
         sprites.put(Tree.class, "🏝️ ");
     }
 
-    private StringBuilder appendCreaturesInfo(Field field) {
-        StringBuilder frame = new StringBuilder();
+    private void appendCreaturesInfo(Field field, StringBuilder frame) {
         List<Creature> creatures = field.getEntitiesBy(Creature.class);
         frame.append(message.creaturesStatusHeader())
                 .append(CLEAR_LINE_END)
@@ -121,7 +130,6 @@ public class ConsoleRenderer implements Renderer {
                             .append("\n"));
         }
 
-        return frame;
     }
 
     private String formatCreatureInfo(Creature creature, Coordinate coordinate) {

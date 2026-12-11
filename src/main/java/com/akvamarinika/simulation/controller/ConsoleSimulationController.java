@@ -26,7 +26,8 @@ public class ConsoleSimulationController implements SimulationController, Simula
     public void start() {
         simulation.init();
         SimulationStateDto dto = simulation.getSimulationStateDto();
-        renderer.renderField(dto.field(), dto.turnCounter());
+        renderer.renderField(dto.field());
+        renderer.renderMoveCounter(dto.turnCounter());
         Thread thread = new Thread(this::cycle);
         thread.start();
         renderer.renderWelcomeMessage();
@@ -78,7 +79,8 @@ public class ConsoleSimulationController implements SimulationController, Simula
             while (this.canNextTurn()) {
                 simulation.nextTurn();
                 SimulationStateDto dto = simulation.getSimulationStateDto();
-                renderer.renderField(dto.field(), dto.turnCounter());
+                renderer.renderField(dto.field());
+                renderer.renderMoveCounter(dto.turnCounter());
                 renderer.renderCreaturesInfo(isShowCreaturesInfo, dto.field());
                 if (this.isRunning()) {
                     Thread.sleep(TURN_DELAY_MS);
