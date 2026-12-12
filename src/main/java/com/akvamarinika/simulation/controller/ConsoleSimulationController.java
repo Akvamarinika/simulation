@@ -98,7 +98,6 @@ public class ConsoleSimulationController implements SimulationController, Simula
             case QUIT -> stop();
             case NEXT -> requestStep();
             case INFO -> toggleCreaturesInfo();
-            default -> renderer.renderUnknownCommand();
         }
     }
 
@@ -136,8 +135,8 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            commandInput.readCommand()
-                    .ifPresent(this::executeCommand);
+            Command command = commandInput.read();
+            executeCommand(command);
         }
     }
 

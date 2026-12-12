@@ -64,12 +64,6 @@ public class ConsoleRenderer implements Renderer {
         System.out.printf(text);
     }
 
-    @Override
-    public void renderUnknownCommand() {
-        String text = message.unknownCommand();
-        System.out.printf(text);
-    }
-
     private void appendField(Field field, StringBuilder frame) {
         int height = field.getHeight();
         int width = field.getWidth();
