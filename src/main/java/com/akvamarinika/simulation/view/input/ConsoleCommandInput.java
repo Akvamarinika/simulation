@@ -2,6 +2,7 @@ package com.akvamarinika.simulation.view.input;
 
 import com.akvamarinika.simulation.view.Message;
 
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -10,9 +11,9 @@ public class ConsoleCommandInput implements CommandInput {
     private final Message message;
     private final Map<String, Command> commands;
 
-    public ConsoleCommandInput(Message message, Map<String, Command> commands) {
+    public ConsoleCommandInput(Message message, Map<Command, String> commandKeys) {
         this.message = message;
-        this.commands = commands;
+        this.commands = createCommandMap(commandKeys);
     }
 
     public Command read() {
@@ -26,6 +27,13 @@ public class ConsoleCommandInput implements CommandInput {
 
             System.out.printf(message.unknownCommand());
         }
+    }
+
+    private Map<String, Command> createCommandMap(Map<Command, String> commandKeys) {
+        Map<String, Command> commands = new HashMap<>();
+        commandKeys.forEach( (command, string) ->
+                commands.put(string.toLowerCase(), command));
+        return commands;
     }
 
     private String normalize(String text) {

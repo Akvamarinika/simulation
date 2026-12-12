@@ -14,17 +14,17 @@ import com.akvamarinika.simulation.view.render.Renderer;
 import java.util.Map;
 
 public class Main {
-    private static final Map<String, Command> commands = Map.of(
-            "p", Command.PAUSE,
-            "q", Command.QUIT,
-            "n", Command.NEXT,
-            "i", Command.INFO
+    private static final Map<Command, String> commandKeys = Map.of(
+            Command.PAUSE, "p",
+            Command.QUIT, "q",
+            Command.NEXT, "n",
+            Command.INFO, "i"
     );
 
     public static void main(String[] args) {
         try {
-            Message message = new RusMessage();
-            CommandInput input = new ConsoleCommandInput(message, commands);
+            Message message = new RusMessage(commandKeys);
+            CommandInput input = new ConsoleCommandInput(message, commandKeys);
             Renderer renderer = new ConsoleRenderer(message);
             SimulationFactory simulationFactory = new SimulationFactory();
             Simulation simulation = simulationFactory.create();
