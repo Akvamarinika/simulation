@@ -1,24 +1,17 @@
 package com.akvamarinika.simulation.controller;
 
 import java.util.Optional;
-import java.util.function.Consumer;
 
 public enum Command {
-    PAUSE("p", SimulationController::togglePause),
-    QUIT("q", SimulationController::stop),
-    NEXT("n", SimulationController::requestStep),
-    INFO("i", SimulationController::toggleCreaturesInfo);
+    PAUSE("p"),
+    QUIT("q"),
+    NEXT("n"),
+    INFO("i");
 
     private final String symbol;
-    private final Consumer<SimulationController> action;
 
-    Command(String symbol, Consumer<SimulationController> action) {
+    Command(String symbol) {
         this.symbol = symbol;
-        this.action = action;
-    }
-
-    public void execute(SimulationController controller) {
-        action.accept(controller);
     }
 
     public static Optional<Command> fromSymbol(String input) {

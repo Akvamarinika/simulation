@@ -91,6 +91,16 @@ public class ConsoleSimulationController implements SimulationController, Simula
         }
     }
 
+    private void executeCommand(Command command) {
+        switch (command) {
+            case PAUSE -> togglePause();
+            case QUIT -> stop();
+            case NEXT -> requestStep();
+            case INFO -> toggleCreaturesInfo();
+            default -> renderer.renderUnknownCommand();
+        }
+    }
+
     private boolean canNextTurn() throws InterruptedException {
         synchronized (monitor) {
             while (status == PAUSED) {
@@ -125,7 +135,8 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            userInput.readCommand().ifPresentOrElse(command -> command.execute(this), renderer::renderUnknownCommand);
+            userInput.readCommand()
+                    .ifPresent(this::executeCommand);
         }
     }
 
