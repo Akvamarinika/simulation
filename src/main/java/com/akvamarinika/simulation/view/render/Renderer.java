@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.view;
+package com.akvamarinika.simulation.view.render;
 
 import com.akvamarinika.simulation.model.field.Field;
 

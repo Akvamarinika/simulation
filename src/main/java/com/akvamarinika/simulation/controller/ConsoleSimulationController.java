@@ -2,23 +2,24 @@ package com.akvamarinika.simulation.controller;
 
 import com.akvamarinika.simulation.model.Simulation;
 import com.akvamarinika.simulation.model.dto.SimulationStateDto;
-import com.akvamarinika.simulation.view.Renderer;
-import com.akvamarinika.simulation.view.UserInput;
+import com.akvamarinika.simulation.view.input.Command;
+import com.akvamarinika.simulation.view.render.Renderer;
+import com.akvamarinika.simulation.view.input.CommandInput;
 
 import static com.akvamarinika.simulation.controller.SimulationStatus.*;
 
 public class ConsoleSimulationController implements SimulationController, SimulationRunner {
     private static final long TURN_DELAY_MS = 1000;
     private final Simulation simulation;
-    private final UserInput userInput;
+    private final CommandInput commandInput;
     private final Renderer renderer;
     private final Object monitor = new Object();
     private SimulationStatus status = SimulationStatus.PAUSED;
     private boolean isShowCreaturesInfo = true;
 
-    public ConsoleSimulationController(Simulation simulation, UserInput userInput, Renderer renderer) {
+    public ConsoleSimulationController(Simulation simulation, CommandInput commandInput, Renderer renderer) {
         this.simulation = simulation;
-        this.userInput = userInput;
+        this.commandInput = commandInput;
         this.renderer = renderer;
     }
 
@@ -135,7 +136,7 @@ public class ConsoleSimulationController implements SimulationController, Simula
 
     private void processCommands() {
         while (!isStopped()) {
-            userInput.readCommand()
+            commandInput.readCommand()
                     .ifPresent(this::executeCommand);
         }
     }

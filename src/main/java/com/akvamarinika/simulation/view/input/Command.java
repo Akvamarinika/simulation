@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.controller;
+package com.akvamarinika.simulation.view.input;
 
 import java.util.Optional;
 

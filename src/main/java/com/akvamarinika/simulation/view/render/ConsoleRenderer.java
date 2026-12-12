@@ -1,4 +1,4 @@
-package com.akvamarinika.simulation.view;
+package com.akvamarinika.simulation.view.render;
 
 import com.akvamarinika.simulation.model.entity.*;
 import com.akvamarinika.simulation.model.entity.creature.Creature;
@@ -9,6 +9,7 @@ import com.akvamarinika.simulation.model.entity.environment.Rock;
 import com.akvamarinika.simulation.model.entity.environment.Tree;
 import com.akvamarinika.simulation.model.field.Coordinate;
 import com.akvamarinika.simulation.model.field.Field;
+import com.akvamarinika.simulation.view.Message;
 
 import java.util.*;
 

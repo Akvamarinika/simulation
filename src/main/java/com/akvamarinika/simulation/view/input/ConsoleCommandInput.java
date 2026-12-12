@@ -1,11 +1,9 @@
-package com.akvamarinika.simulation.view;
-
-import com.akvamarinika.simulation.controller.Command;
+package com.akvamarinika.simulation.view.input;
 
 import java.util.Optional;
 import java.util.Scanner;
 
-public class InputConsole implements UserInput {
+public class ConsoleCommandInput implements CommandInput {
     private final Scanner scanner = new Scanner(System.in);
 
     public Optional<Command> readCommand() {
