@@ -6,84 +6,71 @@ import com.akvamarinika.simulation.view.input.Command;
 import com.akvamarinika.simulation.view.render.Renderer;
 import com.akvamarinika.simulation.view.input.CommandInput;
 
-import static com.akvamarinika.simulation.controller.SimulationStatus.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-public class ConsoleSimulationController implements SimulationController, SimulationRunner {
+public class ConsoleSimulationController implements SimulationController {
     private static final long TURN_DELAY_MS = 1000;
     private final Simulation simulation;
     private final CommandInput commandInput;
     private final Renderer renderer;
-    private final Object monitor = new Object();
-    private SimulationStatus status = SimulationStatus.PAUSED;
-    private boolean isShowCreaturesInfo = true;
+    private final SimulationLifecycle simulationLifecycle;
+    private final AtomicBoolean isShowCreaturesInfo = new AtomicBoolean(true);
 
-    public ConsoleSimulationController(Simulation simulation, CommandInput commandInput, Renderer renderer) {
+    public ConsoleSimulationController(Simulation simulation, CommandInput commandInput, Renderer renderer, SimulationLifecycle simulationLifecycle) {
         this.simulation = simulation;
         this.commandInput = commandInput;
         this.renderer = renderer;
+        this.simulationLifecycle = simulationLifecycle;
     }
 
     @Override
-    public void start() {
+    public void startSimulation() {
         simulation.init();
-        SimulationStateDto dto = simulation.getSimulationStateDto();
-        renderer.renderField(dto.field());
-        renderer.renderMoveCounter(dto.turnCounter());
+        this.renderCurrentState();
+        renderer.renderWelcomeMessage();
+
         Thread thread = new Thread(this::cycle);
         thread.start();
-        renderer.renderWelcomeMessage();
+
         processCommands();
-        join(thread);
+        awaitTermination(thread);
     }
 
     @Override
-    public void togglePause() {
-        synchronized (monitor) {
-            if (status == SimulationStatus.RUNNING) {
-                status = SimulationStatus.PAUSED;
-            } else if (status == SimulationStatus.PAUSED) {
-                status = SimulationStatus.RUNNING;
-                monitor.notifyAll();
-            }
-        }
+    public void nextTurn() {
+        simulation.nextTurn();
+        renderCurrentState();
     }
 
     @Override
-    public void requestStep() {
-        synchronized (monitor) {
-            if (status == SimulationStatus.PAUSED) {
-                status = SimulationStatus.STEP_REQUESTED;
-                monitor.notifyAll();
-            }
-        }
+    public void pauseSimulation() {
+        simulationLifecycle.pauseSimulation();
     }
 
-    @Override
-    public void stop() {
-        synchronized (monitor) {
-            status = SimulationStatus.STOPPED;
-            monitor.notifyAll();
-        }
+    public void resumeSimulation() {
+        simulationLifecycle.resumeSimulation();
     }
 
-    @Override
     public void toggleCreaturesInfo() {
-        synchronized (monitor) {
-            isShowCreaturesInfo = !isShowCreaturesInfo;
-            monitor.notifyAll();
-        }
-
+        isShowCreaturesInfo.set(!isShowCreaturesInfo.get());
+        simulationLifecycle.requestRefresh();
     }
 
     private void cycle() {
         try {
-            while (this.canNextTurn()) {
-                simulation.nextTurn();
-                SimulationStateDto dto = simulation.getSimulationStateDto();
-                renderer.renderField(dto.field());
-                renderer.renderMoveCounter(dto.turnCounter());
-                renderer.renderCreaturesInfo(isShowCreaturesInfo, dto.field());
-                if (this.isRunning()) {
+            while (simulationLifecycle.canNextTurn()) {
+                if (simulationLifecycle.isRefreshRequested()) {
+                    renderCurrentState();
+                    continue;
+                }
+
+                nextTurn();
+
+                if (simulationLifecycle.isStepRequested()) {
+                    simulationLifecycle.completeStep();
+                }
+
+                if (simulationLifecycle.isRunning()) {
                     Thread.sleep(TURN_DELAY_MS);
                 }
             }
@@ -92,57 +79,34 @@ public class ConsoleSimulationController implements SimulationController, Simula
         }
     }
 
-    private void executeCommand(Command command) {
-        switch (command) {
-            case PAUSE -> togglePause();
-            case QUIT -> stop();
-            case NEXT -> requestStep();
-            case INFO -> toggleCreaturesInfo();
-        }
-    }
-
-    private boolean canNextTurn() throws InterruptedException {
-        synchronized (monitor) {
-            while (status == PAUSED) {
-                monitor.wait();
-            }
-
-            if (status == STOPPED) {
-                return false;
-            }
-
-            if (status == STEP_REQUESTED) {
-                status = SimulationStatus.PAUSED;
-            }
-
-            return true;
-        }
-    }
-
-    private void join(Thread thread) {
-        try {
-            thread.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    private boolean isRunning() {
-        synchronized (monitor) {
-            return status == SimulationStatus.RUNNING;
-        }
+    private void renderCurrentState() {
+        SimulationStateDto dto = simulation.getSimulationStateDto();
+        renderer.renderField(dto.field());
+        renderer.renderMoveCounter(dto.turnCounter());
+        renderer.renderCreaturesInfo(isShowCreaturesInfo.get(), dto.field());
     }
 
     private void processCommands() {
-        while (!isStopped()) {
+        while (!simulationLifecycle.isStopped()) {
             Command command = commandInput.read();
             executeCommand(command);
         }
     }
 
-    private boolean isStopped() {
-        synchronized (monitor) {
-            return status == STOPPED;
+    private void executeCommand(Command command) {
+        switch (command) {
+            case PAUSE -> simulationLifecycle.togglePause();
+            case QUIT -> simulationLifecycle.stop();
+            case NEXT -> simulationLifecycle.requestStep();
+            case INFO -> toggleCreaturesInfo();
+        }
+    }
+
+    private void awaitTermination(Thread thread) {
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 }
