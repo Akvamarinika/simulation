@@ -47,46 +47,8 @@ public abstract class Creature extends Entity {
         currentStepCount = 0;
     }
 
-    // индекс координаты в path совпадает с количеством шагов от начальной координаты
-    private void performStep(List<Coordinate> path, Field field) {
-        int stepsToMove = Math.min(speed, path.size() - 1);
-        Coordinate destination = path.get(stepsToMove);
-
-        interact(destination, field);
-
-        if (field.isCellEmpty(destination)){
-            field.remove(this);
-            field.set(destination, this);
-            this.setCurrentStepCount(stepsToMove);
-        }
-    }
-
-    private void interact(Coordinate destination, Field field) {
-        field.getEntity(destination)
-                .ifPresent(entity -> interactWith(entity, field));
-    }
-
-    public void decreaseSatiety(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Satiety cannot be negative!");
-        }
-
-        this.satiety = Math.max(0, this.satiety - amount);
-        if (satiety == 0) {
-            takeDamage(HUNGER_DAMAGE);
-        }
-    }
-
     public boolean isDead() {
         return this.getHealth() == 0;
-    }
-
-    private void setCurrentStepCount(int currentStepCount) {
-        if (currentStepCount < 0) {
-            throw new IllegalArgumentException("Step count cannot be negative: %d ".formatted(currentStepCount));
-        }
-
-        this.currentStepCount = currentStepCount;
     }
 
     public int getHealth() {
@@ -113,6 +75,44 @@ public abstract class Creature extends Entity {
         }
 
         this.health = Math.max(0, this.health - amount);
+    }
+
+    // индекс координаты в path совпадает с количеством шагов от начальной координаты
+    private void performStep(List<Coordinate> path, Field field) {
+        int stepsToMove = Math.min(speed, path.size() - 1);
+        Coordinate destination = path.get(stepsToMove);
+
+        interact(destination, field);
+
+        if (field.isCellEmpty(destination)){
+            field.remove(this);
+            field.set(destination, this);
+            this.setCurrentStepCount(stepsToMove);
+        }
+    }
+
+    private void interact(Coordinate destination, Field field) {
+        field.getEntity(destination)
+                .ifPresent(entity -> interactWith(entity, field));
+    }
+
+    private void decreaseSatiety(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Satiety cannot be negative!");
+        }
+
+        this.satiety = Math.max(0, this.satiety - amount);
+        if (satiety == 0) {
+            takeDamage(HUNGER_DAMAGE);
+        }
+    }
+
+    private void setCurrentStepCount(int currentStepCount) {
+        if (currentStepCount < 0) {
+            throw new IllegalArgumentException("Step count cannot be negative: %d ".formatted(currentStepCount));
+        }
+
+        this.currentStepCount = currentStepCount;
     }
 
     private static int requireInRange(int value, int minValue, int maxValue, String fieldName) {
